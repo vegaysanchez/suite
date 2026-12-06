@@ -1,5 +1,5 @@
 ﻿/* ==========================================================================
-   GRAVITY AI BRIDGE V30.4 MYTHOS - Landing Page Style Sheet
+   VS-GRAVITY - Landing Page Style Sheet
    Premium Dark Cyberpunk & Glassmorphism Design
    ========================================================================== */
 
@@ -2567,7 +2567,7 @@ input:checked + .slider:before {
     margin: 0;
 }
 
-/* --- Support & Donations Section (Ko-fi) --- */
+/* --- Corporate Ecosystem Section --- */
 :root {
     --accent-kofi: hsl(358, 95%, 62%);
     --accent-kofi-glow: hsla(358, 95%, 62%, 0.25);
