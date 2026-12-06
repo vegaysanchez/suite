@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VS_InfraGuard | Seguridad Corporativa de Sede y Brigadas de Campo</title>
+  <meta name="description" content="VS_InfraGuard: plataforma interna de Vega y Sánchez Consultores S.A.C. para resguardo de sede central, Fleet Collector y brigadas de inventario en campo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/suite.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../" class="brand">
+        <span class="brand-mark">IG</span>
+        <span>
+          <span class="brand-title">VS_InfraGuard <span style="color: var(--emerald);">v1.0.1</span></span>
+          <span class="brand-sub">VEGA Y SÁNCHEZ CONSULTORES S.A.C.</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación VS_InfraGuard">
+        <a href="../">Suite V&amp;S</a>
+        <a href="../vs-gravity/">VS-Gravity</a>
+        <a href="../vs-netguard/">VS-NetGuard</a>
+        <a href="./" class="active">VS_InfraGuard</a>
+        <a href="https://vegaysanchez.github.io/" class="btn">Portal Corporativo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">SEDE CENTRAL · BRIGADAS CAMPO · SENTINEL INT8</span>
+      <h1>Resguardo Operativo <span class="gradient-text">VS_InfraGuard</span></h1>
+      <p>
+        Solución exclusiva para la infraestructura interna de Vega y Sánchez Consultores S.A.C.: monitoreo pasivo de servicios críticos,
+        control de periféricos en campo y recolección centralizada de telemetría.
+      </p>
+      <div class="hero-actions">
+        <a href="#capacidades" class="btn btn-primary">Capacidades de Sede y Campo</a>
+        <a href="../" class="btn">Volver a Suite V&amp;S</a>
+      </div>
+    </section>
+
+    <section id="capacidades" class="grid-3">
+      <article class="card">
+        <span class="card-tag">Sede Central</span>
+        <h3>Sondeo de Salud &amp; Fleet Collector</h3>
+        <p>
+          Supervisión continua del hub operativo (<code>:8765</code>) mediante sondeo no intrusivo (<code>probe_hub_health</code>)
+          y recepción consolidada en Fleet Collector (<code>:8770</code>).
+        </p>
+        <ul class="feature-list">
+          <li>Segregación de dominios de terceros (<code>third_party_domains</code>)</li>
+          <li>Sin apropiación de puertos ni interferencia con el core</li>
+          <li>Visibilidad centralizada de postura por estación</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="card-tag">Brigadas de Campo</span>
+        <h3>Control USB, Wi-Fi y Operación Offline</h3>
+        <p>
+          Protección diseñada para laptops y terminales desplegadas en almacenes y plantas industriales
+          sin depender de conectividad permanente.
+        </p>
+        <ul class="feature-list">
+          <li>Detección y control de almacenamiento USB no autorizado</li>
+          <li>Auditoría de redes Wi-Fi y superficies expuestas</li>
+          <li>Respaldo local con sincronización segura al retorno</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="card-tag">Triaje Embarcado</span>
+        <h3>Micro-IA Sentinel INT8</h3>
+        <p>
+          Evaluación determinista en milisegundos con modelo cuantizado INT8 en Python puro,
+          validado mediante 146 pruebas automatizadas en entorno Python 3.13.
+        </p>
+        <ul class="feature-list">
+          <li>Sin consumo de VRAM ni dependencia externa</li>
+          <li>Integración opcional de salud con <strong>VS-Gravity</strong></li>
+          <li>Cero exposición de datos de clientes o expedientes NDA</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      © 2026 <strong>Vega y Sánchez Consultores S.A.C.</strong> ·
+      <a href="../">Volver a Suite Tecnológica</a> ·
+      <a href="https://vegaysanchez.github.io/">Portal Corporativo</a>
+    </p>
+  </footer>
+
+  <script src="../assets/suite.js"></script>
+</body>
+</html>

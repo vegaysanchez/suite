@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VS-NetGuard | Defensa Perimetral Empresarial Windows Zero-Kernel</title>
+  <meta name="description" content="VS-NetGuard: suite corporativa de defensa perimetral Windows 10/11 Zero-Kernel, WFP 0xFFFF, IDS sub-segundo, Sentinel INT8 y analista SOC local con redacción OPSEC." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/suite.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../" class="brand">
+        <span class="brand-mark">NG</span>
+        <span>
+          <span class="brand-title">VS-NetGuard <span style="color: var(--cyan);">v3.3.0</span></span>
+          <span class="brand-sub">VEGA Y SÁNCHEZ CONSULTORES S.A.C.</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación VS-NetGuard">
+        <a href="../">Suite V&amp;S</a>
+        <a href="../vs-gravity/">VS-Gravity</a>
+        <a href="./" class="active">VS-NetGuard</a>
+        <a href="../vs-infraguard/">VS_InfraGuard</a>
+        <a href="https://vegaysanchez.github.io/" class="btn">Portal Corporativo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">ZERO-KERNEL · WFP 0xFFFF · OPSEC SOC AI</span>
+      <h1>Defensa Perimetral <span class="gradient-text">VS-NetGuard</span></h1>
+      <p>
+        Blindaje corporativo de red, postura del sistema operativo e inteligencia de amenazas local para Windows 10/11,
+        sin drivers de kernel propios ni telemetría hacia terceros.
+      </p>
+      <div class="hero-actions">
+        <a href="#arquitectura" class="btn btn-primary">Arquitectura y Módulos</a>
+        <a href="#opsec" class="btn">Garantías OPSEC y Rollback</a>
+      </div>
+    </section>
+
+    <section id="arquitectura" class="grid-3">
+      <article class="card">
+        <span class="card-tag">Capa L3 / L4 + WFP</span>
+        <h3>4 Grupos WinFW + Subcapa <code>0xFFFF</code></h3>
+        <p>
+          Gestión dual-stack IPv4/IPv6 vía COM (<code>HNetCfg.FwPolicy2</code>) y sesiones dinámicas WFP (<code>fwpuclnt.dll</code>)
+          con sonda diferencial en 2 etapas.
+        </p>
+        <ul class="feature-list">
+          <li><code>VSNetGuard_Core</code> (aplicación protegida)</li>
+          <li><code>VSNetGuard_IDS</code> (bloqueos temporales 30m)</li>
+          <li><code>VSNetGuard_Host</code> y <code>VSNetGuard_Apps</code></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="card-tag">Detección Activa</span>
+        <h3>IDS Sub-Segundo &amp; Authenticode</h3>
+        <p>
+          Correlación por proceso sin <code>OpenProcess</code> (<code>NtQuerySystemInformation</code> + tablas IP Helper),
+          detección de floods UDP, beaconing y feeds C2 <code>O(log N)</code>.
+        </p>
+        <ul class="feature-list">
+          <li>Verificación PE <code>WinVerifyTrust</code> y catálogos <code>.cat</code></li>
+          <li>GeoIP offline multi-base <code>.mmdb</code> (DB-IP Lite)</li>
+          <li>Escalada <code>/24</code> con protección de whitelist</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="card-tag">IA Defensiva Dual-Layer</span>
+        <h3>Sentinel INT8 + Analista SOC</h3>
+        <p>
+          Pre-filtro MLP cuantizado siempre activo (<code>0% GPU</code>, <code>&lt;1 ms</code>) y analista local bajo demanda
+          conectado a <strong>VS-Gravity</strong> (<code>:7860/v1</code>) o GGUF portable.
+        </p>
+        <ul class="feature-list">
+          <li>Sanitización OPSEC obligatoria (<code>sanitize_telemetry_text</code>)</li>
+          <li>Kill-Switch <code>&lt;1 s</code> al activar aplicación protegida</li>
+          <li>Exportación JSONL anonimizada para auditoría</li>
+        </ul>
+      </article>
+    </section>
+
+    <h2 id="opsec" class="section-title">Garantías Operativas y Recuperación</h2>
+    <section class="grid-2">
+      <article class="card">
+        <span class="card-tag">Privacidad y Portabilidad</span>
+        <h3>Empaquetado USB y Cero BitLocker</h3>
+        <p>
+          Diseñado para operar de forma portátil con rutas relativas (<code>VSNetGuard.spec</code> → <code>dist\VSNetGuard\</code>),
+          separación estricta de configuraciones locales no versionadas y exclusión total de BitLocker.
+        </p>
+      </article>
+      <article class="card">
+        <span class="card-tag">Continuidad Operativa</span>
+        <h3>Rollback Determinista en 1 Clic</h3>
+        <p>
+          Limpieza inmediata de reglas perimetrales vía <code>Limpiar_Firewall_Emergencia.bat</code> o
+          <code>main.py --cleanup</code>, restauración de respaldos <code>.wfw</code> y reversión exacta de entradas DNS en <code>hosts</code>.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      © 2026 <strong>Vega y Sánchez Consultores S.A.C.</strong> ·
+      <a href="../">Volver a Suite Tecnológica</a> ·
+      <a href="https://vegaysanchez.github.io/">Portal Corporativo</a>
+    </p>
+  </footer>
+
+  <script src="../assets/suite.js"></script>
+</body>
+</html>

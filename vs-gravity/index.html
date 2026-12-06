@@ -1,0 +1,1065 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Optimization -->
+    <title>VS-Gravity | Orquestador Agéntico Corporativo Local-First</title>
+    <meta name="description" content="Orquestador agéntico modular local-first sobre Lemonade Server (AMD Ryzen + Radeon 780M Vulkan), FastAPI, FastMCP, LiteLLM, APScheduler y React 19. Incluye Gravity Model Foundry, HITL asíncrono y auditoría determinista PDF.">
+    <meta name="keywords" content="Gravity AI, Lemonade Server, Radeon 780M Vulkan, Gravity-Custom-4B, Gemma-4-E4B, FastAPI, FastMCP, React 19, HITL, Model Foundry, Python, Local-First AI">
+    <meta name="author" content="Vega y Sánchez Consultores S.A.C.">
+    
+    <!-- OpenGraph (para redes sociales) -->
+    <meta property="og:title" content="VS-Gravity | Orquestador Agéntico Corporativo Local-First">
+    <meta property="og:description" content="Workspace IDE local-first con modos Plan/Build/Auto, modelo propio Gemma-4-E4B-it-GGUF, visión Gemma-4-E4B, plugins FastMCP (OBS, Journalist, ComfyUI) y puente MCP bidireccional.">
+    <meta property="og:type" content="website">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS Link -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌌</text></svg>">
+</head>
+<body>
+    <!-- Interactive Background Canvas (Gravity Particle Field) -->
+    <canvas id="gravity-bg"></canvas>
+
+    <!-- Glowing Background Auroras -->
+    <div class="blur-aurora aurora-1"></div>
+    <div class="blur-aurora aurora-2"></div>
+    <div class="blur-aurora aurora-3"></div>
+
+    <!-- Header Navigation -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-area" id="brand-logo">
+                <span class="logo-icon">🌌</span>
+                <div class="logo-text">
+                    <span class="brand-name">VS-<span class="accent-text">GRAVITY</span></span>
+                    <span class="brand-sub">LOCAL-FIRST WORKSPACE</span>
+                </div>
+            </div>
+            <nav class="desktop-nav" aria-label="Navegación Principal">
+                <a href="#features" class="nav-link">Características</a>
+                <a href="#terminal-section" class="nav-link">Terminal Interactiva</a>
+                <a href="#arena" class="nav-link">Debate Arena</a>
+                <a href="#hitl-section" class="nav-link">Seguridad HITL</a>
+                <a href="#monetization" class="nav-link">Ahorro MCP</a>
+                <a href="#installer" class="nav-link docs-badge">Instalación</a>
+            </nav>
+            <div class="header-actions">
+                <a href="http://127.0.0.1:7860" target="_blank" class="dashboard-btn" id="dashboard-link" aria-label="Abrir Dashboard Local (127.0.0.1:7860)">
+                    <span>⚡</span>
+                    <span>Dashboard (:7860)</span>
+                </a>
+                <a href="../" target="_blank" class="github-btn" id="github-link" aria-label="Ver en GitHub">
+                    <svg viewBox="0 0 24 24" class="svg-icon" aria-hidden="true">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                    <span>Suite V&amp;S</span>
+                </a>
+                
+                <!-- Hamburger Button for Mobile -->
+                <button class="hamburger-btn" id="hamburger-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav" aria-hidden="true">
+        <nav class="mobile-nav" aria-label="Navegación Móvil">
+            <a href="#features" class="mobile-nav-link">Características</a>
+            <a href="#terminal-section" class="mobile-nav-link">Terminal Interactiva</a>
+            <a href="#arena" class="mobile-nav-link">Debate Arena</a>
+            <a href="#hitl-section" class="mobile-nav-link">Seguridad HITL</a>
+            <a href="#monetization" class="mobile-nav-link">Ahorro MCP</a>
+            <a href="#installer" class="mobile-nav-link mobile-docs-badge">Instalación</a>
+            <a href="http://127.0.0.1:7860" target="_blank" class="mobile-dashboard-btn">
+                <span>⚡ Abrir Dashboard React (:7860)</span>
+            </a>
+            <a href="../" target="_blank" class="mobile-github-btn">
+                <svg viewBox="0 0 24 24" class="svg-icon" aria-hidden="true">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+                <span>Suite V&amp;S</span>
+            </a>
+        </nav>
+    </div>
+
+
+    <!-- Main Content -->
+    <main>
+        
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero">
+            <!-- Cyberpunk Grid Backdrop Confined to Hero -->
+            <div class="cyber-grid"></div>
+
+            <div class="hero-container">
+                <div class="badge-container">
+                    <span class="pulse-badge"></span>
+                    <span class="badge-label">Modular Local-First Agentic Workspace</span>
+                </div>
+                <h1 class="hero-title">
+                    Tu máquina ya no es simple silicio.<br>
+                    <span class="gradient-text">Orquestación Agéntica Local-First sobre Lemonade &amp; Vulkan.</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Recupera tu soberanía computacional. <strong>VS-Gravity</strong> unifica <strong>Lemonade Server</strong> (AMD Ryzen + Radeon 780M Vulkan), <strong>FastAPI</strong>, <strong>FastMCP</strong>, <strong>LiteLLM</strong>, <strong>APScheduler</strong> y <strong>React 19</strong> en un IDE local con modelo propio <code>Gemma-4-E4B-it-GGUF</code>, visión <code>Gemma-4-E4B-it-GGUF</code>, aprobación HITL asíncrona y <strong>Gravity Model Foundry</strong>.
+                </p>
+                <div class="hero-ctas">
+                    <a href="#terminal-section" class="primary-cta-btn" id="cta-start">
+                        <span>Iniciar Terminal Interactiva</span>
+                        <svg viewBox="0 0 24 24" class="arrow-icon" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                    <a href="#features" class="secondary-cta-btn" id="cta-explore">Ver Módulos del Sistema</a>
+                </div>
+                
+                <!-- Quick Architecture Badges -->
+                <div class="arch-badges">
+                    <div class="arch-badge"><span class="badge-icon">🍋</span> Lemonade Vulkan (:13305)</div>
+                    <div class="arch-badge"><span class="badge-icon">🧠</span> Gravity-Custom-4B-v1 (IQ4_XS)</div>
+                    <div class="arch-badge"><span class="badge-icon">🛡️</span> HITL + Diff Preview &amp; Undo</div>
+                    <div class="arch-badge"><span class="badge-icon">🔌</span> FastMCP + Antigravity Bridge</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Terminal Section -->
+        <section class="terminal-section" id="terminal-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Demostración Técnica</span>
+                    <h2 class="section-title">Control Absoluto por Consola</h2>
+                    <p class="section-desc">Interactúa directamente con la simulación del demonio de Gravity. Haz clic en las sugerencias de comando o escribe tu propia instrucción para ver las respuestas del sistema en tiempo real.</p>
+                </div>
+                
+                <div class="terminal-wrapper">
+                    <!-- Console UI -->
+                    <div class="terminal-container">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <div class="terminal-title">gravity@localhost:~ (FastAPI :7860 + Lemonade :13305)</div>
+                            <div class="terminal-status"><span class="status-indicator online"></span> ONLINE</div>
+                        </div>
+                        
+                        <div class="terminal-body" id="terminal-screen" role="log" aria-live="polite">
+                            <div class="terminal-line system-msg">Initializing VS-Gravity Modular Kernel (FastAPI :7860)...</div>
+                            <div class="terminal-line system-msg">Lemonade Server (:13305): ACTIVE (Radeon 780M Vulkan 4 GB VRAM / 32 GB RAM)</div>
+                            <div class="terminal-line system-msg">Default Model: Gemma-4-E4B-it-GGUF (enable_thinking=False) | Vision: Gemma-4-E4B-it-GGUF</div>
+                            <div class="terminal-line system-msg">Type <span class="highlight">help</span> to list all available commands.</div>
+                            <div class="terminal-line empty"></div>
+                            
+                            <!-- Input Prompt -->
+                            <div class="terminal-input-row">
+                                <span class="terminal-prompt">gravity:~$</span>
+                                <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" placeholder="Escribe un comando... (ej. gravity status)" aria-label="Consola interactiva de comandos Gravity">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Command Quick Actions -->
+                    <div class="command-suggestions">
+                        <h3>Comandos y flujos reales sugeridos</h3>
+                        <div class="suggestion-grid">
+                            <button class="cmd-btn" data-command="gravity status" id="btn-cmd-status">
+                                <span class="cmd-name">gravity status</span>
+                                <span class="cmd-desc">Estado de Lemonade (:13305), VRAM y modelos activos</span>
+                            </button>
+                            <button class="cmd-btn" data-command="foundry benchmark" id="btn-cmd-spawn">
+                                <span class="cmd-name">foundry benchmark</span>
+                                <span class="cmd-desc">Benchmark 5/5 tools, 3/3 reglas y tok/s en Vulkan</span>
+                            </button>
+                            <button class="cmd-btn" data-command="audit_document propuesta.docx" id="btn-cmd-vote">
+                                <span class="cmd-name">audit_document ...</span>
+                                <span class="cmd-desc">Auditoría determinista PDF/DOCX (tablas, metadatos, regex)</span>
+                            </button>
+                            <button class="cmd-btn" data-command="summarize_files informe.pdf" id="btn-cmd-spark">
+                                <span class="cmd-name">summarize_files ...</span>
+                                <span class="cmd-desc">Extracción PDF limpia + detección de páginas en imagen</span>
+                            </button>
+                            <button class="cmd-btn" data-command="pytest -v" id="btn-cmd-deploy">
+                                <span class="cmd-name">pytest -v</span>
+                                <span class="cmd-desc">Suite completa de pruebas backend, MCP y Foundry</span>
+                            </button>
+                            <button class="cmd-btn" data-command="plugins list" id="btn-cmd-audit">
+                                <span class="cmd-name">plugins list</span>
+                                <span class="cmd-desc">Plugins FastMCP bajo demanda (0 RAM apagados)</span>
+                            </button>
+                            <button class="cmd-btn" data-command="help" id="btn-cmd-help">
+                                <span class="cmd-name">help</span>
+                                <span class="cmd-desc">Mostrar todos los comandos disponibles</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Features Grid -->
+        <section class="features-section" id="features">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Arquitectura Modular Consolidada</span>
+                    <h2 class="section-title">Núcleo Mínimo, Potencia Máxima</h2>
+                    <p class="section-desc">Arquitectura enfocada en <code>kernel/</code> (15 módulos), <code>foundry/</code>, <code>plugins/</code> (FastMCP con 0 RAM apagados), <code>server/app.py</code> (FastAPI) y <code>frontend/</code> (React 19 + Vite + Tailwind v4).</p>
+                </div>
+                
+                <div class="features-grid">
+                    <!-- Card 1: GravityAgent -->
+                    <div class="feature-card" tabindex="0">
+                        <div class="card-glow"></div>
+                        <div class="feature-icon">🧠</div>
+                        <h3>GravityAgent &amp; KV-Cache</h3>
+                        <p>Orquestador con <em>system prompt</em> inmutable para mantener caliente el KV-cache en Vulkan, inyección automática de <code>VS-NetGuard</code>, modos <code>Plan</code>/<code>Build</code>/<code>Auto</code> y <code>enable_thinking=False</code> en modelos propios.</p>
+                        <div class="tech-stack-badges">
+                            <span>kernel/agent.py</span>
+                            <span>SSE Streaming</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 2: Lemonade & Model Router -->
+                    <div class="feature-card" tabindex="0">
+                        <div class="card-glow"></div>
+                        <div class="feature-icon">🍋</div>
+                        <h3>Lemonade Server &amp; Model Router</h3>
+                        <p>Enrutamiento por perfiles (<code>default</code>/<code>fast</code> con <code>Gemma-4-E4B-it-GGUF</code> a ~19.4–21.3 tok/s, <code>vision</code> automático con <code>Gemma-4-E4B-it-GGUF</code>) + soporte cloud opcional vía LiteLLM.</p>
+                        <div class="tech-stack-badges">
+                            <span>kernel/model_router.py</span>
+                            <span>Radeon 780M Vulkan</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Gravity Model Foundry -->
+                    <div class="feature-card" tabindex="0">
+                        <div class="card-glow"></div>
+                        <div class="feature-icon">⚒️</div>
+                        <h3>Gravity Model Foundry</h3>
+                        <p>Curación y sanitización multi-repositorio (<code>gravity_v5</code> / <code>gravity_v6</code>), entrenamiento LoRA local CPU o Colab, exportación GGUF (<code>--no-mtp</code>), <code>llama-imatrix</code>, cuantización <code>IQ4_XS</code> y benchmark real.</p>
+                        <div class="tech-stack-badges">
+                            <span>foundry/</span>
+                            <span>5/5 Tool-Calling</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Auditoría Determinista PDF -->
+                    <div class="feature-card" tabindex="0">
+                        <div class="card-glow"></div>
+                        <div class="feature-icon">📄</div>
+                        <h3>Auditoría Determinista &amp; Visión PDF</h3>
+                        <p>Conteo exacto de páginas, verificación física de formato (<code>A4</code>/<code>Letter</code>), reglas literales/regex sin alucinaciones (<code>audit_document</code>) e inspección visual página por página con <code>inspect_pdf</code>.</p>
+                        <div class="tech-stack-badges">
+                            <span>kernel/doc_auditor.py</span>
+                            <span>0 Alucinaciones</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 5: HITL Security Approval -->
+                    <div class="feature-card" tabindex="0">
+                        <div class="card-glow"></div>
+                        <div class="feature-icon">🛡️</div>
+                        <h3>HITL Asíncrono &amp; Diff Undo</h3>
+                        <p>Aprobación interactiva mediante <code>asyncio.Event</code> en modo <code>Build</code>, bloqueo estricto de rutas fuera del workspace (<code>WorkspacePathError</code>), <em>Unified Diff Preview</em> y rollback en 1 clic con snapshots SQLite.</p>
+                        <div class="tech-stack-badges">
+                            <span>kernel/hitl.py</span>
+                            <span>kernel/file_history.py</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 6: Memoria Viva Híbrida -->
+                    <div class="feature-card" tabindex="0">
+                        <div class="card-glow"></div>
+                        <div class="feature-icon">🗄️</div>
+                        <h3>Memoria Híbrida &amp; Skills</h3>
+                        <p>Búsqueda híbrida <code>SQLite FTS5</code> + similitud coseno con <code>nomic-embed-text-v2-moe-GGUF</code> + <code>MEMORY.md</code> aislado por proyecto, junto con carga bajo demanda de habilidades estándar <code>SKILL.md</code>.</p>
+                        <div class="tech-stack-badges">
+                            <span>kernel/memory.py</span>
+                            <span>kernel/skills.py</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 7: IDE & Subagentes -->
+                    <div class="feature-card" tabindex="0">
+                        <div class="card-glow"></div>
+                        <div class="feature-icon">🤖</div>
+                        <h3>Herramientas IDE &amp; Subagentes</h3>
+                        <p>Búsqueda ultrarrápida con <code>ripgrep</code>, edición quirúrgica estricta, terminal UTF-8 seguro, búsqueda web y delegación acotada de subagentes <em>read-only</em> serializados para iGPU local.</p>
+                        <div class="tech-stack-badges">
+                            <span>kernel/tools_ide.py</span>
+                            <span>kernel/subagents.py</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 8: OBS Studio FastMCP -->
+                    <div class="feature-card" tabindex="0">
+                        <div class="card-glow"></div>
+                        <div class="feature-icon">📡</div>
+                        <h3>Plugin OBS Studio (FastMCP)</h3>
+                        <p>Control de escenas, fuentes, audio y overlays HTML/CSS reactivos vía WebSocket v5 bajo demanda. Cuando el plugin está apagado consume exactamente <strong>0 RAM</strong>.</p>
+                        <div class="tech-stack-badges">
+                            <span>plugins/obs_mcp.py</span>
+                            <span>WebSocket v5</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 9: Journalist FastMCP -->
+                    <div class="feature-card" tabindex="0">
+                        <div class="card-glow"></div>
+                        <div class="feature-icon">📰</div>
+                        <h3>Plugin Journalist &amp; Portal R2</h3>
+                        <p>Extracción RSS, scraping con Firecrawl/BS4, publicación estructurada en portal de noticias, integración YouTube OAuth y almacenamiento de medios en Cloudflare R2.</p>
+                        <div class="tech-stack-badges">
+                            <span>plugins/journalist_mcp.py</span>
+                            <span>Cloudflare R2</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 10: ComfyUI / Video FastMCP -->
+                    <div class="feature-card" tabindex="0">
+                        <div class="card-glow"></div>
+                        <div class="feature-icon">🎬</div>
+                        <h3>Estudio Visual &amp; Video</h3>
+                        <p>Orquestación de ComfyUI, Fooocus, V2V, Pollinations y FFmpeg para generación de imágenes, audio y video local, además de voz STT (<code>Whisper-Large-v3-Turbo</code>) y TTS (<code>kokoro-v1</code>).</p>
+                        <div class="tech-stack-badges">
+                            <span>plugins/comfyui_mcp.py</span>
+                            <span>Whisper + Kokoro</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 11: Puente MCP Externo -->
+                    <div class="feature-card" tabindex="0">
+                        <div class="card-glow"></div>
+                        <div class="feature-icon">🔌</div>
+                        <h3>Puente MCP Bidireccional</h3>
+                        <p><code>mcp_server.py</code> conecta Antigravity IDE / VS Code con Lemonade local para descargar resúmenes AST, investigación web y auditorías PDF a costo $0 en tokens cloud, más cliente <code>mcp_hub.py</code>.</p>
+                        <div class="tech-stack-badges">
+                            <span>mcp_server.py</span>
+                            <span>kernel/mcp_hub.py</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 12: Cron & Gateway -->
+                    <div class="feature-card" tabindex="0">
+                        <div class="card-glow"></div>
+                        <div class="feature-icon">⏰</div>
+                        <h3>APScheduler &amp; Gateway</h3>
+                        <p>Tareas programadas cron persistentes en SQLite y pasarela remota segura con bot de Telegram y webhook de Discord configurables en <code>.env</code>.</p>
+                        <div class="tech-stack-badges">
+                            <span>kernel/scheduler.py</span>
+                            <span>kernel/gateway.py</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Multi-Agent Debate Arena (Interactive Simulation) -->
+        <section class="arena-section" id="arena">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Interactive Simulation</span>
+                    <h2 class="section-title">El Teatro de la Razón</h2>
+                    <p class="section-desc">Observa la cognición distribuida en tiempo real. Al proponer un dilema, múltiples mentes colisionan en paralelo. Nuestro interceptor regex desgarra y filtra las cadenas de pensamiento, entregándote únicamente un consenso puro y destilado.</p>
+                </div>
+                
+                <div class="arena-grid">
+                    <!-- Agents Controls -->
+                    <div class="arena-controls">
+                        <h3>Configuración del Debate</h3>
+                        <div class="form-group">
+                            <label for="debate-prompt">Selecciona un Prompt técnico:</label>
+                            <select id="debate-prompt" class="custom-select">
+                                <option value="0">Optimizar un algoritmo de búsqueda binaria asíncrono en Rust</option>
+                                <option value="1">Diseñar un middleware de límite de peticiones (Rate Limiter) thread-safe</option>
+                                <option value="2">Explicar la diferencia entre semáforos y mutexes en sistemas de tiempo real</option>
+                            </select>
+                        </div>
+                        
+                        <div class="agent-toggles">
+                            <h4>Modelos locales activos (Lemonade):</h4>
+                            <div class="agent-badge active">🧠 Gravity-Custom-4B-v1 (Default/Tools)</div>
+                            <div class="agent-badge active">👁️ Gemma-4-E4B-it-GGUF (Visión/Reasoning)</div>
+                            <div class="agent-badge active">🔎 nomic-embed-v2 (Memoria FTS5+Coseno)</div>
+                        </div>
+                        
+                        <button class="primary-action-btn" id="start-debate-btn">
+                            <span>Iniciar Debate en Vivo</span>
+                        </button>
+                        
+                        <div class="stripper-toggle-container">
+                            <label class="switch-label" for="stripper-toggle">
+                                <input type="checkbox" id="stripper-toggle" checked>
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="toggle-text">Activar <b>Reasoning Stripper</b> (Filtro <code>&lt;think&gt;</code>)</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Debate Stream Screen -->
+                    <div class="arena-display-container">
+                        <div class="arena-tabs">
+                            <button class="arena-tab active" data-agent="reasoner" id="tab-reasoner">Gemma-4-E4B (Reasoner)</button>
+                            <button class="arena-tab" data-agent="coder" id="tab-coder">Gravity-Custom-4B-v1</button>
+                            <button class="arena-tab" data-agent="auditor" id="tab-auditor">DocAuditor (PDF/Reglas)</button>
+                            <button class="arena-tab consensus-tab" data-agent="consensus" id="tab-consensus">Consenso Final</button>
+                        </div>
+                        
+                        <div class="arena-body" id="arena-stream" role="log" aria-live="polite">
+                            <div class="arena-placeholder">Presiona "Iniciar Debate en Vivo" para ver fluir la inferencia asíncrona local y el debate de modelos en paralelo.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hardware & Watchdog Simulation -->
+        <section class="hardware-section" id="hardware-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Host Awareness</span>
+                    <h2 class="section-title">Simbiosis Humano-Máquina</h2>
+                    <p class="section-desc">Gravity posee propiocepción. Siente la temperatura y el estrés de tu GPU en tiempo real, bloqueando hebras excesivas y orquestando los flujos de memoria para evitar la asfixia del silicio.</p>
+                </div>
+                
+                <div class="hardware-grid">
+                    <!-- Hardware Metrics Simulated -->
+                    <div class="hardware-metrics">
+                        <div class="metric-box">
+                            <div class="metric-header">
+                                <span>VRAM Dedicada (Radeon 780M Vulkan)</span>
+                                <span class="metric-val" id="vram-val">2.42 GB / 4.0 GB</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar purple" id="vram-bar" style="width: 60%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-box">
+                            <div class="metric-header">
+                                <span>RAM Principal</span>
+                                <span class="metric-val" id="ram-val">14.1 GB / 32 GB</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar blue" id="ram-bar" style="width: 44%"></div>
+                            </div>
+                        </div>
+
+                        <div class="metric-box">
+                            <div class="metric-header">
+                                <span>Temperatura Hotspot</span>
+                                <span class="metric-val" id="temp-val">58°C</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar orange" id="temp-bar" style="width: 58%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="watchdog-logs">
+                            <h4>Logs de Lemonade &amp; ModelRouter:</h4>
+                            <div class="log-screen" id="watchdog-log-screen">
+                                <div class="log-line">[SYSTEM] Lemonade Server (:13305, llamacpp:vulkan) inicializado en Radeon 780M.</div>
+                                <div class="log-line">[INFO] Gemma-4-E4B-it-GGUF cargado (2.42 GB / 4.0 GB VRAM). enable_thinking=False.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Watchdog Interactive Control -->
+                    <div class="watchdog-actions">
+                        <h3>Simular enrutamiento de VRAM (4 GB iGPU)</h3>
+                        <p>Comprueba cómo <b>ModelRouter</b> y <b>Gemma-4-E4B-it-GGUF</b> evitan desbordar los 4.0 GB dedicados de la Radeon 780M y mantienen respuestas directas sin agotar tokens en <code>&lt;think&gt;</code>.</p>
+                        
+                        <div class="action-buttons-group">
+                            <button class="hardware-action-btn warning-btn" id="heavy-model-btn">
+                                <span>Simular modelo 9B–14B (Excede 4 GB VRAM)</span>
+                            </button>
+                            <button class="hardware-action-btn success-btn" id="optimize-kv-btn" disabled>
+                                <span>Enrutar a Gravity-Custom-4B-v1 (IQ4_XS)</span>
+                            </button>
+                            <button class="hardware-action-btn" id="reset-hardware-btn">
+                                <span>Restablecer Telemetría</span>
+                            </button>
+                        </div>
+                        
+                        <div class="hardware-explanation">
+                            <div class="alert-box" id="hardware-alert">
+                                <span class="alert-icon">✓</span>
+                                <span class="alert-text" id="hardware-alert-text">El sistema opera en rangos normales de temperatura y memoria.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HITL Security Approval Simulator -->
+        <section class="hitl-section" id="hitl-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Human In The Loop</span>
+                    <h2 class="section-title">La Cadena de Mando Absoluta</h2>
+                    <p class="section-desc">La confianza exige contención. Gravity encapsula la voluntad de la máquina en un entorno de cuarentena. Ningún archivo crítico muta, ningún comando de sistema se dispara sin que tú insertes la llave maestra.</p>
+                </div>
+                
+                <div class="hitl-simulator-container">
+                    <div class="hitl-card-wrapper">
+                        <!-- HITL Alert Badge -->
+                        <div class="hitl-header-alert">
+                            <span class="hitl-badge-icon">⚠️</span>
+                            <span>SOLICITUD DE APROBACIÓN DE SEGURIDAD INTERCEPTADA</span>
+                        </div>
+                        
+                        <div class="hitl-card-body">
+                            <div class="hitl-details-row">
+                                <span class="detail-title">Origen:</span>
+                                <span class="detail-val font-mono">Agent-Executor-Worker-3</span>
+                            </div>
+                            <div class="hitl-details-row">
+                                <span class="detail-title">Herramienta:</span>
+                                <span class="detail-val font-mono highlight-text">shell_exec (Comando del Sistema)</span>
+                            </div>
+                            <div class="hitl-details-row">
+                                <span class="detail-title">Comando Solicitado:</span>
+                                <div class="command-block" id="hitl-command">
+                                    git push origin main --force
+                                </div>
+                            </div>
+                            <div class="hitl-details-row">
+                                <span class="detail-title">Explicación del Agente:</span>
+                                <p class="agent-rationale" id="hitl-rationale">He corregido el bug en la lógica de las cookies de sesión local. Necesito forzar el empuje a la rama principal de producción en GitHub para aplicar los cambios de inmediato.</p>
+                            </div>
+                            <div class="hitl-timeout">
+                                <span class="timeout-label">Rechazo automático en:</span>
+                                <span class="timeout-timer" id="hitl-timer">120s</span>
+                            </div>
+                        </div>
+                        
+                        <div class="hitl-card-footer">
+                            <button class="hitl-btn reject" id="hitl-reject-btn">Rechazar Operación</button>
+                            <button class="hitl-btn approve" id="hitl-approve-btn">Aprobar y Ejecutar</button>
+                        </div>
+                    </div>
+                    
+                    <div class="hitl-instructions">
+                        <h3>Simular otra herramienta peligrosa</h3>
+                        <p>Selecciona una acción sensible del agente para ver cómo el gestor de HITL la intercepta en la cola thread-safe de la máquina local:</p>
+                        <div class="hitl-tools-selector">
+                            <button class="tool-sel-btn active" data-tool="git" id="btn-hitl-git">Git Force Push</button>
+                            <button class="tool-sel-btn" data-tool="delete" id="btn-hitl-delete">Borrar Caché Sqlite</button>
+                            <button class="tool-sel-btn" data-tool="write" id="btn-hitl-write">Sobrescribir bridge_server.py</button>
+                        </div>
+                        <div class="hitl-result-status" id="hitl-result-log">
+                            Esperando interacción del programador...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MCP Cloud Token Offload Calculator -->
+        <section class="monetization-section" id="monetization">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-tag">MCP Offload · Costo $0 Local</span>
+                    <h2 class="section-title">Calculadora de Ahorro de Tokens Cloud</h2>
+                    <p class="section-desc">El servidor MCP <code>gravity</code> (<code>mcp_server.py</code>) descarga la lectura de PDFs, DOCX, repositorios grandes y páginas web a <strong>Lemonade Server</strong> en tu PC antes de llegar al modelo cloud.</p>
+                </div>
+                
+                <div class="monetization-grid">
+                    <!-- Projections Form -->
+                    <div class="monetization-inputs">
+                        <h3>Simulador de Offload Diario</h3>
+                        <p>Ajusta tu carga real de trabajo diario para estimar los tokens cloud ahorrados descargando pre-digestión a Lemonade.</p>
+                        
+                        <div class="calc-range-group">
+                            <label for="range-videos">PDFs / Módulos resumidos por día:</label>
+                            <div class="range-value-row">
+                                <input type="range" id="range-videos" min="1" max="20" value="5">
+                                <span class="range-val" id="val-videos">5</span>
+                            </div>
+                        </div>
+
+                        <div class="calc-range-group">
+                            <label for="range-languages">Investigaciones web locales por día:</label>
+                            <div class="range-value-row">
+                                <input type="range" id="range-languages" min="1" max="15" value="4">
+                                <span class="range-val" id="val-languages">4</span>
+                            </div>
+                        </div>
+
+                        <div class="calc-range-group">
+                            <label for="range-channels">Perfil de tarifa API Cloud:</label>
+                            <div class="range-value-row">
+                                <input type="range" id="range-channels" min="1" max="4" value="2">
+                                <span class="range-val" id="val-channels">Estándar ($3 / 1M tokens)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="monetization-features-list">
+                            <div class="m-feat"><span class="m-feat-icon">✓</span> Extracción limpia PDF/DOCX con detección de páginas en imagen</div>
+                            <div class="m-feat"><span class="m-feat-icon">✓</span> Regla estricta anti-alucinación <code>[NO CONSTA EN EL DOCUMENTO]</code></div>
+                            <div class="m-feat"><span class="m-feat-icon">✓</span> 23 herramientas MCP disponibles en Antigravity IDE / VS Code</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Projections Results Card -->
+                    <div class="monetization-results">
+                        <div class="results-glowing-card">
+                            <h4>Impacto Mensual Estimado (30 días)</h4>
+                            <div class="impact-metric-grid">
+                                <div class="impact-metric-box">
+                                    <span class="m-title">Documentos / Mes</span>
+                                    <span class="m-val" id="m-pub-videos">150</span>
+                                </div>
+                                <div class="impact-metric-box">
+                                    <span class="m-title">Consultas Web / Mes</span>
+                                    <span class="m-val" id="m-social-assets">120</span>
+                                </div>
+                                <div class="impact-metric-box">
+                                    <span class="m-title">Tokens Cloud Ahorrados</span>
+                                    <span class="m-val cyan-text" id="m-views">6.9M</span>
+                                </div>
+                                <div class="impact-metric-box">
+                                    <span class="m-title">Ahorro Estimado / Mes</span>
+                                    <span class="m-val green-text" id="m-revenue">$21 USD</span>
+                                </div>
+                            </div>
+                            <p class="impact-disclaimer">Cálculo referencial asumiendo ~30k tokens crudos por PDF/módulo y ~20k tokens por investigación web pre-digeridos localmente en Lemonade Server a costo $0.00.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Configuration & Deployment -->
+        <section class="installer-section" id="installer">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Despliegue e Inicio</span>
+                    <h2 class="section-title">Instalación en 1-Clic para Desarrolladores</h2>
+                    <p class="section-desc">Monta tu orquestador local en segundos. Sin nubes complejas ni Kubernetes: un archivo <code>.env</code> y <code>.\gravity.bat</code> te dan el control completo de Lemonade y FastAPI.</p>
+                </div>
+                
+                <div class="installer-grid">
+                    <!-- Config Code Block -->
+                    <div class="config-block">
+                        <div class="code-header">
+                            <span class="code-title">.env (Lemonade + Perfiles)</span>
+                            <button class="copy-btn" id="copy-yaml-btn">Copiar</button>
+                        </div>
+                        <pre class="code-pre"><code><span class="c-comment"># Motor local Lemonade Server (Vulkan iGPU)</span>
+<span class="c-key">LEMONADE_URL</span>=<span class="c-val">http://127.0.0.1:13305</span>
+<span class="c-key">LEMONADE_DEFAULT_MODEL</span>=<span class="c-val">Gemma-4-E4B-it-GGUF</span>
+<span class="c-key">LEMONADE_FAST_MODEL</span>=<span class="c-val">Gemma-4-E4B-it-GGUF</span>
+<span class="c-key">LEMONADE_VISION_MODEL</span>=<span class="c-val">Gemma-4-E4B-it-GGUF</span>
+<span class="c-key">LEMONADE_EMBED_MODEL</span>=<span class="c-val">nomic-embed-text-v2-moe-GGUF</span>
+<span class="c-key">LEMONADE_STT_MODEL</span>=<span class="c-val">Whisper-Large-v3-Turbo</span>
+<span class="c-key">LEMONADE_TTS_MODEL</span>=<span class="c-val">kokoro-v1</span></code></pre>
+                    </div>
+                    
+                    <!-- Quick Setup Instructions -->
+                    <div class="setup-steps">
+                        <h3>Guía de Inicio Rápido</h3>
+                        
+                        <div class="step-row">
+                            <span class="step-num">1</span>
+                            <div class="step-text">
+                                <strong>Clona e instala dependencias</strong>
+                                <pre class="inline-code">git clone https://github.com/vegaysanchez/vs-gravity.git</pre>
+                            </div>
+                        </div>
+
+                        <div class="step-row">
+                            <span class="step-num">2</span>
+                            <div class="step-text">
+                                <strong>Arranca Lemonade (:13305) + FastAPI (:7860)</strong>
+                                <pre class="inline-code">.\gravity.bat</pre>
+                            </div>
+                        </div>
+
+                        <div class="step-row">
+                            <span class="step-num">3</span>
+                            <div class="step-text">
+                                <strong>Verifica pruebas y build SPA</strong>
+                                <p>Ejecuta la suite backend y compila el frontend React 19:</p>
+                                <pre class="inline-code">.\.venv\Scripts\pytest.exe -v</pre>
+                            </div>
+                        </div>
+                        
+                        <div class="netlify-badge-info">
+                            <span class="netlify-icon">⚡</span>
+                            <p><strong>SPA React 19 integrada en <code>web/</code>:</strong> Al ejecutar <code>cd frontend; npm.cmd run build</code>, FastAPI sirve las 4 vistas (Workspace IDE, Memory &amp; Skills, Automations, Models &amp; MCP) directamente en <code>http://127.0.0.1:7860</code>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real-World Use Cases Section -->
+        <section class="use-cases-section" id="use-cases">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Ecosistema en Acción</span>
+                    <h2 class="section-title">Casos de Uso del Mundo Real</h2>
+                    <p class="section-desc">¿Qué puedes construir y automatizar con Gravity? Descubre cómo el orquestador unifica hardware local, inteligencia artificial y operaciones de sistema en flujos de valor concretos.</p>
+                </div>
+
+                <div class="use-cases-grid">
+                    <!-- Case 1: Video Factory -->
+                    <div class="use-case-card uc-purple" tabindex="0">
+                        <div class="uc-glow"></div>
+                        <div class="uc-header">
+                            <span class="uc-icon">🎥</span>
+                            <h3>Fábrica de Video Automatizada</h3>
+                        </div>
+                        <p class="uc-desc">Crea, musicaliza, traduce y publica contenido de video viral en redes sociales 100% en piloto automático, sin intervención humana y libre de suscripciones en la nube.</p>
+                        
+                        <!-- Flow Diagram -->
+                        <div class="flow-diagram">
+                            <span class="flow-node">Idea LLM</span>
+                            <span class="flow-arrow">→</span>
+                            <span class="flow-node">ComfyUI WebP</span>
+                            <span class="flow-arrow">→</span>
+                            <span class="flow-node">FFmpeg Core</span>
+                            <span class="flow-arrow">→</span>
+                            <span class="flow-node">YouTube API</span>
+                        </div>
+                        
+                        <div class="uc-apps">
+                            <strong>Aplicación Práctica:</strong>
+                            <ul>
+                                <li>Canales automáticos de nicho (Shorts / Reels)</li>
+                                <li>Generación de contenido publicitario masivo</li>
+                                <li>Traducción de voz con Language Cloner</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Case 2: Deterministic Document Auditing & Vision -->
+                    <div class="use-case-card uc-cyan" tabindex="0">
+                        <div class="uc-glow"></div>
+                        <div class="uc-header">
+                            <span class="uc-icon">📄</span>
+                            <h3>Auditoría Determinista PDF &amp; DOCX</h3>
+                        </div>
+                        <p class="uc-desc">Valida propuestas y contratos con <code>doc_auditor.py</code>: conteo exacto de páginas, formato A4/Letter, tablas, encabezados/pies y metadatos DOCX sin alucinaciones, más visión página por página.</p>
+                        
+                        <!-- Flow Diagram -->
+                        <div class="flow-diagram">
+                            <span class="flow-node">PDF / DOCX</span>
+                            <span class="flow-arrow">→</span>
+                            <span class="flow-node">PyMuPDF / python-docx</span>
+                            <span class="flow-arrow">→</span>
+                            <span class="flow-node">Reglas &amp; Regex</span>
+                            <span class="flow-arrow">→</span>
+                            <span class="flow-node">0 Alucinaciones</span>
+                        </div>
+                        
+                        <div class="uc-apps">
+                            <strong>Aplicación Práctica:</strong>
+                            <ul>
+                                <li>Auditoría de términos obligatorios y prohibidos en DOCX/PDF</li>
+                                <li>Detección de páginas escaneadas o en imagen (<code>&lt; 50</code> chars)</li>
+                                <li>Inspección visual de tablas y márgenes con <code>Gemma-4-E4B</code></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Case 3: Gravity Model Foundry & Grounded Field Engineering -->
+                    <div class="use-case-card uc-green" tabindex="0">
+                        <div class="uc-glow"></div>
+                        <div class="uc-header">
+                            <span class="uc-icon">⚒️</span>
+                            <h3>Gravity Model Foundry &amp; Campo</h3>
+                        </div>
+                        <p class="uc-desc">Entrena modelos propios GGUF cuantizados con <code>llama-imatrix</code> (<code>Gemma-4-E4B-it-GGUF</code>, 2.42 GB) calibrados para herramientas y auditoría documental con cero alucinaciones.</p>
+                        
+                        <!-- Flow Diagram -->
+                        <div class="flow-diagram">
+                            <span class="flow-node">Multi-Repo JSONL</span>
+                            <span class="flow-arrow">→</span>
+                            <span class="flow-node">LoRA + GGUF</span>
+                            <span class="flow-arrow">→</span>
+                            <span class="flow-node">imatrix IQ4_XS</span>
+                            <span class="flow-arrow">→</span>
+                            <span class="flow-node">5/5 Tool-Calling</span>
+                        </div>
+                        
+                        <div class="uc-apps">
+                            <strong>Aplicación Práctica:</strong>
+                            <ul>
+                                <li>Auditoría PDF determinista y visión página por página</li>
+                                <li>Asistencia en campo con <code>VS-NetGuard</code> + memoria FTS5</li>
+                                <li>Benchmark automático de <code>tok/s</code>, TTFT y reglas</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Case 4: Advanced DevOps sandbox -->
+                    <div class="use-case-card uc-orange" tabindex="0">
+                        <div class="uc-glow"></div>
+                        <div class="uc-header">
+                            <span class="uc-icon">🛡️</span>
+                            <h3>Copiloto DevOps de Alta Seguridad</h3>
+                        </div>
+                        <p class="uc-desc">Depura código fuente, ejecuta scripts del sistema y automatiza despliegues en servidores locales o remotos de forma segura con la aprobación asíncrona HITL y el RAG local.</p>
+                        
+                        <!-- Flow Diagram -->
+                        <div class="flow-diagram">
+                            <span class="flow-node">Task Proposal</span>
+                            <span class="flow-arrow">→</span>
+                            <span class="flow-node">RAG Source Scan</span>
+                            <span class="flow-arrow">→</span>
+                            <span class="flow-node">HITL Approval</span>
+                            <span class="flow-arrow">→</span>
+                            <span class="flow-node">Safe shell_exec</span>
+                        </div>
+                        
+                        <div class="uc-apps">
+                            <strong>Aplicación Práctica:</strong>
+                            <ul>
+                                <li>Refactorización offline de bases de código privadas</li>
+                                <li>Búsqueda de dependencias y vulnerabilidades locales</li>
+                                <li>Integración y despliegue continuo (CI/CD) local</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prompts & Commands Showcase Gallery -->
+        <section class="commands-showcase-section" id="commands-showcase">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Prompt Gallery</span>
+                    <h2 class="section-title">Galería de Prompts y Comandos</h2>
+                    <p class="section-desc">Observa ejemplos de comandos exactos listos para usar en Gravity y la simulación del flujo de respuestas asíncronas estructuradas que emite el orquestador local.</p>
+                </div>
+
+                <div class="showcase-wrapper">
+                    <!-- Showcase Navigation Sidebar -->
+                    <div class="showcase-sidebar">
+                        <button class="showcase-nav-btn active" data-prompt="video-prompt" id="btn-showcase-video">
+                            <span class="uc-badge purple-badge">📑 MCP Offload</span>
+                            <strong>gravity_summarize_files</strong>
+                        </button>
+                        <button class="showcase-nav-btn" data-prompt="obs-prompt" id="btn-showcase-obs">
+                            <span class="uc-badge cyan-badge">📄 DocAuditor</span>
+                            <strong>gravity_audit_document</strong>
+                        </button>
+                        <button class="showcase-nav-btn" data-prompt="wow-prompt" id="btn-showcase-wow">
+                            <span class="uc-badge green-badge">⚒️ Foundry</span>
+                            <strong>foundry benchmark</strong>
+                        </button>
+                        <button class="showcase-nav-btn" data-prompt="devops-prompt" id="btn-showcase-devops">
+                            <span class="uc-badge orange-badge">🛡️ DevOps HITL</span>
+                            <strong>gravity refactor ...</strong>
+                        </button>
+                    </div>
+
+                    <!-- Showcase Output Screen -->
+                    <div class="showcase-display">
+                        <div class="display-header">
+                            <div class="display-dots"><span class="d-dot red"></span><span class="d-dot yellow"></span><span class="d-dot green"></span></div>
+                            <span class="display-title-bar">Consola de Inferencia - Gravity AI</span>
+                        </div>
+                        <div class="display-body" id="showcase-content">
+                            <div class="showcase-block">
+                                <div class="terminal-line"><span class="terminal-prompt">gravity:~$</span> gravity_summarize_files(paths=["cliente.pdf"], question="Extrae RUC y dirección.")</div>
+                                <div class="terminal-line system-msg">[DOC-AUDITOR] Extrayendo texto limpio por páginas vía PyMuPDF (sin streams binarios)...</div>
+                                <div class="terminal-line warning-msg">[PAGE 1] &lt; 50 chars -&gt; marcada en image_only_pages: [1] (PÁGINA EN IMAGEN / SIN TEXTO EXTRAÍBLE)</div>
+                                <div class="terminal-line system-msg">[LEMONADE] Enviando digest limpio + regla anti-alucinación [NO CONSTA EN EL DOCUMENTO]...</div>
+                                <div class="terminal-line success-msg">[SUMMARY] RUC y dirección extraídos literalmente de la página 2 (0 alucinaciones).</div>
+                                <div class="terminal-line highlight">[METRICS] raw_chars limpio | enable_thinking=False | tokens_saved_est calculado</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Server Logs Streamer -->
+        <section class="logs-streamer-section" id="logs-streamer">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Telemetry Monitor</span>
+                    <h2 class="section-title">Visor de Logs del Servidor en Vivo</h2>
+                    <p class="section-desc">Monitorea en tiempo real los logs generados en background por <code>bridge_server.py</code> mientras interactúa con los modelos de IA y el sistema operativo de tu host.</p>
+                </div>
+
+                <div class="live-logs-container">
+                    <div class="live-logs-header">
+                        <div class="live-logs-title"><span class="status-indicator online pulse"></span> bridge_server.log (Simulado en Vivo)</div>
+                        <div class="live-logs-actions">
+                            <button class="logs-control-btn" id="logs-pause-btn">Pausar Stream</button>
+                            <button class="logs-control-btn" id="logs-clear-btn">Limpiar Visor</button>
+                        </div>
+                    </div>
+                    <div class="live-logs-body" id="live-logs-screen" role="log" aria-live="polite">
+                        <div class="log-entry log-system">Initializing Gravity AI FastAPI Server (:7860)...</div>
+                        <div class="log-entry log-system">Lemonade Server (:13305): Radeon 780M Vulkan 4 GB VRAM - ACTIVE</div>
+                        <div class="log-entry log-success">[ROUTER] Default: Gemma-4-E4B-it-GGUF (enable_thinking=False) | Vision: Gemma-4-E4B-it-GGUF</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Technical & Zero-Cloud Manifesto Section -->
+        <section class="manifesto-faq-section" id="manifesto-faq">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Zero-Cloud FAQ</span>
+                    <h2 class="section-title">Preguntas Frecuentes y Arquitectura</h2>
+                    <p class="section-desc">Resolución de dudas técnicas avanzadas sobre el funcionamiento del puente de inteligencia artificial local, rendimiento de hardware y seguridad.</p>
+                </div>
+
+                <div class="faq-accordion-container">
+                    <!-- FAQ Item 1 -->
+                    <div class="faq-item" tabindex="0">
+                        <div class="faq-question">
+                            <h3>¿Por qué Gravity AI Bridge es local-first y "Zero-Cloud"?</h3>
+                            <span class="faq-arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>La computación local-first te devuelve la soberanía sobre tus datos y tu hardware. Gravity AI Bridge funciona de forma totalmente desconectada de nubes comerciales, lo que significa: 1) Cero costos de suscripciones o llamadas a APIs pagadas, 2) Privacidad del 100% de tus archivos y bases de código, y 3) Cero latencia por conexión a servidores remotos, ejecutando tareas complejas de automatización directamente en tu Ryzen 7 u otra GPU local.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 2 -->
+                    <div class="faq-item" tabindex="0">
+                        <div class="faq-question">
+                            <h3>¿Qué modelos de IA se recomiendan usar en local?</h3>
+                            <span class="faq-arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>El enrutador <code>ModelRouter</code> usa <strong>Lemonade Server</strong> (<code>127.0.0.1:13305</code>, Vulkan sobre Radeon 780M). Por defecto y velocidad usa el modelo propio <strong>Gemma-4-E4B-it-GGUF</strong> (2.42 GB, ~19.4–21.3 tok/s, <code>5/5</code> tool-calling y <code>enable_thinking=False</code>), y cambia automáticamente a <strong>Gemma-4-E4B-it-GGUF</strong> cuando hay imágenes. Para memoria, voz y audio usa <code>nomic-embed-text-v2-moe-GGUF</code>, <code>Whisper-Large-v3-Turbo</code> y <code>kokoro-v1</code>.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 3 -->
+                    <div class="faq-item" tabindex="0">
+                        <div class="faq-question">
+                            <h3>¿Cómo funciona la seguridad HITL y el control del host?</h3>
+                            <span class="faq-arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Cuando un agente autónomo de código solicita la ejecución de comandos sensibles (por ejemplo, <code>git push --force</code> o manipulación masiva de archivos), el gestor **HITL (Human-In-The-Loop)** intercepta la petición. Esta solicitud se encola en caliente y requiere aprobación explícita de tu parte en el panel local de React o la consola antes de poder llamarse en el shell del sistema operativo, evitando cualquier fuga o borrado accidental de datos.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 4 -->
+                    <div class="faq-item" tabindex="0">
+                        <div class="faq-question">
+                            <h3>¿Qué hardware necesito para ejecutar Gravity AI y los plugins FastMCP?</h3>
+                            <span class="faq-arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>El sistema está optimizado para ejecutarse cómodamente en un PC con <strong>AMD Ryzen 7 8700G + Radeon 780M Vulkan (4 GB VRAM dedicada + 32 GB RAM)</strong> mediante <strong>Lemonade Server</strong> (<code>127.0.0.1:13305</code>). <code>Gemma-4-E4B-it-GGUF</code> ocupa solo <code>2.42 GB</code> en VRAM (~19.4–21.3 tok/s) y los plugins FastMCP (<code>obs_mcp.py</code>, <code>journalist_mcp.py</code>, <code>comfyui_mcp.py</code>) consumen <strong>0 RAM</strong> cuando están apagados.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Support and Donations Section (Ko-fi) -->
+        <section class="support-section" id="support">
+            <div class="section-container">
+                <div class="support-card">
+                    <div class="support-glow"></div>
+                    <div class="support-content-wrapper">
+                        <!-- Floating Cyber Heart -->
+                        <div class="heart-pulse-container">
+                            <span class="heart-icon">❤️</span>
+                            <span class="heart-pulse-glow"></span>
+                        </div>
+                        
+                        <h2 class="support-title">Apoya la Revolución <span class="gradient-rose">Zero-Cloud</span></h2>
+                        <p class="support-lead">
+                            Gravity AI Bridge es y seguirá siendo un proyecto <strong>100% gratuito, privado y de código abierto</strong>. No tenemos inversionistas corporativos que exijan suscripciones, muros de pago ni minería de datos. Todo el desarrollo se financia de forma independiente por y para la comunidad.
+                        </p>
+                        
+                        <div class="support-benefits">
+                            <div class="benefit-row">
+                                <span class="benefit-bullet">✓</span>
+                                <p><strong>Mantener la Suite 100% Libre:</strong> Tu apoyo directo nos ayuda a evitar la necesidad de colocar licencias comerciales de pago en las futuras características premium de IA.</p>
+                            </div>
+                            <div class="benefit-row">
+                                <span class="benefit-bullet">✓</span>
+                                <p><strong>Financiamiento de Hardware (NPU / GPU):</strong> El soporte ayuda a probar cuantizaciones GGUF, Vulkan y aceleración local en equipos reales sin depender de APIs cerradas.</p>
+                            </div>
+                            <div class="benefit-row">
+                                <span class="benefit-bullet">✓</span>
+                                <p><strong>Desarrollo de Módulos Core:</strong> Impulsa mejoras continuas en Gravity Model Foundry, auditoría determinista PDF/DOCX, puente FastMCP y plugins opcionales.</p>
+                            </div>
+                        </div>
+
+                        <!-- Ko-fi Action Button -->
+                        <div class="kofi-btn-area">
+                            <a href="https://ko-fi.com/darckrovert" target="_blank" class="kofi-cta-btn" id="kofi-donate-link">
+                                <span class="kofi-coffee-icon">☕</span>
+                                <span>Cómprame un café en Ko-fi</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <span class="footer-logo">🌌 VS-GRAVITY</span>
+                <p>Orquestador agéntico modular local-first sobre Lemonade Server, FastAPI, FastMCP y React 19.</p>
+            </div>
+            <div class="footer-right">
+                <div class="footer-links">
+                    <h4>Ecosistema V&amp;S</h4>
+                    <a href="../">Suite Tecnológica</a>
+                    <a href="https://vegaysanchez.github.io/" target="_blank">Portal Corporativo</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Documentación</h4>
+                    <a href="#installer">Instalación</a>
+                    <a href="#features">Módulos</a>
+                    <a href="../" target="_blank">Suite Hub</a>
+                    <a href="../vs-netguard/" target="_blank">VS-NetGuard</a>
+                    <a href="../vs-infraguard/" target="_blank">VS_InfraGuard</a>
+                    <a href="https://vegaysanchez.github.io/" target="_blank">Vega y Sánchez</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p>© 2026 Vega y Sánchez Consultores S.A.C. · VS-Gravity. Arquitectura Corporativa Local-First.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Back to Top Button with Cyberpunk Progress Ring -->
+    <button id="scroll-top-btn" aria-label="Volver arriba">
+        <svg class="progress-ring" width="48" height="48">
+            <circle class="progress-ring-circle" stroke="var(--accent-purple)" stroke-width="3" fill="transparent" r="21" cx="24" cy="24"/>
+        </svg>
+        <span class="arrow-up">▲</span>
+    </button>
+
+    <!-- Custom Javascript Link -->
+    <script src="script.js"></script>
+</body>
+</html>
+
