@@ -9,7 +9,7 @@ Sitio estático oficial de escaparate para la suite de ingeniería local-first, 
 | **Hub Suite V&S** | Índice general de la suite tecnológica | https://vegaysanchez.github.io/suite/ |
 | **VS-Gravity** | Orquestador Agéntico Corporativo Local-First & Model Foundry | https://vegaysanchez.github.io/suite/vs-gravity/ |
 | **VS-NetGuard** | Defensa Perimetral Empresarial Windows Zero-Kernel & SOC Local | https://vegaysanchez.github.io/suite/vs-netguard/ |
-| **VS_InfraGuard** | Resguardo Interno de Sede y Brigadas de Campo | https://vegaysanchez.github.io/suite/vs-infraguard/ |
+| **VS-InfraGuard** | Resguardo Interno de Sede y Brigadas de Campo | https://vegaysanchez.github.io/suite/vs-infraguard/ |
 | **Portal Corporativo** | Portal institucional y servicios B2B de la firma | https://vegaysanchez.github.io/ |
 
 ---
