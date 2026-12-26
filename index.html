@@ -49,16 +49,16 @@
 
     <section class="grid-3" aria-label="Herramientas de la Suite">
       <article class="card">
-        <span class="card-tag">Orquestador IA · v2.19.1</span>
+        <span class="card-tag">Orquestador IA · v2.30.0</span>
         <h2>VS-Gravity</h2>
         <p>
-          Orquestador agéntico local-first sobre Lemonade Server (AMD Ryzen + Radeon 780M Vulkan), FastAPI modular,
-          React 19 y Model Foundry propio.
+          Orquestador agéntico local-first (Colmena Soberana v4.0) sobre Lemonade Server (AMD Ryzen + Radeon 780M Vulkan),
+          FastAPI, React 19 y Model Foundry propio.
         </p>
         <ul class="feature-list">
-          <li>Gateway OpenAI <code>/v1</code> con guardrails parametrizables</li>
-          <li>Auditor determinista PDF / DOCX y memoria FTS5 + embeddings</li>
-          <li>Agent Bus SQLite reactivo y plugins FastMCP bajo demanda</li>
+          <li>Tier-1 <code>Gemma-4-E4B</code>, Tier-2 <code>Gemma-4-12B-it-MTP</code> y <code>Gravity-Custom-4B-v9-IQ4_XS</code></li>
+          <li>Auto-Skill Router (<code>19</code> skills), Swarm en worktrees y NPU Phoenix (<code>23</code> modelos / <code>15</code> XDNA1)</li>
+          <li>Gateway OpenAI <code>/v1</code>, auditoría PDF/DOCX, memoria FTS5 y plugins FastMCP</li>
         </ul>
         <div class="card-footer">
           <a href="./vs-gravity/" class="btn btn-primary">Ver página VS-Gravity</a>
@@ -66,16 +66,16 @@
       </article>
 
       <article class="card">
-        <span class="card-tag">Defensa Perimetral · v3.7.1</span>
+        <span class="card-tag">Defensa Perimetral · v3.8.1</span>
         <h2>VS-NetGuard</h2>
         <p>
           Suite universal de ciberseguridad Windows Zero-Kernel con filtrado dinámico WFP <code>0xFFFF</code>,
-          IDS sub-segundo, Sentinel INT8 y analista SOC local.
+          <code>vs_sec_common</code>, IDS sub-segundo, Sentinel INT8 y analista SOC local.
         </p>
         <ul class="feature-list">
           <li>4 grupos WinFW aislados (<code>VSNetGuard_*</code>) + rollback 1-clic</li>
-          <li>Redacción OPSEC obligatoria hacia backend IA local (<code>:7860/v1</code>)</li>
-          <li>Verificación Authenticode, GeoIP offline <code>.mmdb</code> y Threat Radar</li>
+          <li>Redacción OPSEC obligatoria + cuarentena/rollback Threat-Intel</li>
+          <li>Verificación Authenticode, GeoIP offline <code>.mmdb</code> y <code>130</code> pruebas locales</li>
         </ul>
         <div class="card-footer">
           <a href="./vs-netguard/" class="btn btn-primary">Ver página VS-NetGuard</a>
@@ -83,16 +83,16 @@
       </article>
 
       <article class="card">
-        <span class="card-tag">Sede &amp; Campo · v1.8.1</span>
+        <span class="card-tag">Sede &amp; Campo · v1.9.2</span>
         <h2>VS-InfraGuard</h2>
         <p>
           Defensa interna dedicada para infraestructura corporativa y brigadas de inventario en campo,
-          con telemetría centralizada y operación sin conexión.
+          con consola SOC nativa Rust + React, telemetría centralizada y operación sin conexión.
         </p>
         <ul class="feature-list">
-          <li>Monitor de salud de sede (<code>:8765</code>) y Fleet Collector (<code>:8770</code>)</li>
-          <li>Control de dispositivos USB, redes Wi-Fi y postura de endpoint</li>
-          <li>Micro-IA Sentinel INT8 embarcada para triaje inmediato</li>
+          <li>Monitor HTTPS de sede (<code>:8765</code>), Watchdog CA pinning y Fleet Collector (<code>:8770</code>)</li>
+          <li><code>vs_sec_common</code> + control USB, Wi-Fi y postura de endpoint</li>
+          <li><code>199</code> pruebas Python + <code>5</code> pruebas Rust (<code>cargo test</code>)</li>
         </ul>
         <div class="card-footer">
           <a href="./vs-infraguard/" class="btn btn-primary">Ver página VS-InfraGuard</a>

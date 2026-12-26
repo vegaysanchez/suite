@@ -216,7 +216,7 @@
                 <div class="section-header text-center">
                     <span class="section-tag">Arquitectura Modular Consolidada</span>
                     <h2 class="section-title">Núcleo Mínimo, Potencia Máxima</h2>
-                    <p class="section-desc">Arquitectura enfocada en <code>kernel/</code> (15 módulos), <code>foundry/</code>, <code>plugins/</code> (FastMCP con 0 RAM apagados), <code>server/app.py</code> (FastAPI) y <code>frontend/</code> (React 19 + Vite + Tailwind v4).</p>
+                    <p class="section-desc">Arquitectura <strong>v2.30.0 (Colmena Soberana v4.0)</strong> enfocada en <code>kernel/</code> (orquestador dual, swarm en worktrees, Auto-Skill Router), <code>foundry/</code>, <code>plugins/</code> (FastMCP con 0 RAM apagados), <code>server/app.py</code> (FastAPI) y <code>frontend/</code> (React 19 + Vite + Tailwind v4).</p>
                 </div>
                 
                 <div class="features-grid">
@@ -237,7 +237,7 @@
                         <div class="card-glow"></div>
                         <div class="feature-icon">🍋</div>
                         <h3>Lemonade Server &amp; Model Router</h3>
-                        <p>Enrutamiento por perfiles (<code>default</code>/<code>fast</code> con <code>Gemma-4-E4B-it-GGUF</code> a ~19.4–21.3 tok/s, <code>vision</code> automático con <code>Gemma-4-E4B-it-GGUF</code>) + soporte cloud opcional vía LiteLLM.</p>
+                        <p>Enrutamiento por perfiles (<code>default</code>/<code>fast</code> con <code>Gemma-4-E4B-it-GGUF</code>, Tier-2 <code>Gemma-4-12B-it-MTP-F</code> y modelo propio <code>Gravity-Custom-4B-v9-IQ4_XS</code>), más NPU Phoenix (<code>23</code> modelos / <code>15</code> XDNA1) y fallback cloud desactivado por defecto.</p>
                         <div class="tech-stack-badges">
                             <span>kernel/model_router.py</span>
                             <span>Radeon 780M Vulkan</span>
@@ -249,7 +249,7 @@
                         <div class="card-glow"></div>
                         <div class="feature-icon">⚒️</div>
                         <h3>Gravity Model Foundry</h3>
-                        <p>Curación y sanitización multi-repositorio (<code>gravity_v5</code> / <code>gravity_v6</code>), entrenamiento LoRA local CPU o Colab, exportación GGUF (<code>--no-mtp</code>), <code>llama-imatrix</code>, cuantización <code>IQ4_XS</code> y benchmark real.</p>
+                        <p>Curación y sanitización multi-repositorio (<code>gravity_v5</code>..<code>gravity_v13</code>), entrenamiento LoRA BF16 ROCm <code>7.13</code> / Colab, exportación GGUF (<code>--no-mtp</code>), <code>llama-imatrix</code>, cuantización <code>IQ4_XS</code> (<code>Gravity-Custom-4B-v9-IQ4_XS</code>, <code>5/5</code> tools, <code>3/3</code> reglas, <code>4/4</code> corporativo frío) y benchmark real.</p>
                         <div class="tech-stack-badges">
                             <span>foundry/</span>
                             <span>5/5 Tool-Calling</span>
@@ -487,7 +487,7 @@
                                 <span>Simular modelo 9B–14B (Excede 4 GB VRAM)</span>
                             </button>
                             <button class="hardware-action-btn success-btn" id="optimize-kv-btn" disabled>
-                                <span>Enrutar a Gravity-Custom-4B-v1 (IQ4_XS)</span>
+                                <span>Enrutar a Gravity-Custom-4B-v9 (IQ4_XS)</span>
                             </button>
                             <button class="hardware-action-btn" id="reset-hardware-btn">
                                 <span>Restablecer Telemetría</span>
@@ -664,7 +664,9 @@
 <span class="c-key">LEMONADE_URL</span>=<span class="c-val">http://127.0.0.1:13305</span>
 <span class="c-key">LEMONADE_DEFAULT_MODEL</span>=<span class="c-val">Gemma-4-E4B-it-GGUF</span>
 <span class="c-key">LEMONADE_FAST_MODEL</span>=<span class="c-val">Gemma-4-E4B-it-GGUF</span>
-<span class="c-key">LEMONADE_VISION_MODEL</span>=<span class="c-val">Gemma-4-E4B-it-GGUF</span>
+<span class="c-key">LEMONADE_REASONING_MODEL</span>=<span class="c-val">Gemma-4-12B-it-MTP-F</span>
+<span class="c-key">LEMONADE_CUSTOM_MODEL</span>=<span class="c-val">Gravity-Custom-4B-v9-IQ4_XS</span>
+<span class="c-key">ALLOW_CLOUD_FALLBACK</span>=<span class="c-val">0</span>
 <span class="c-key">LEMONADE_EMBED_MODEL</span>=<span class="c-val">nomic-embed-text-v2-moe-GGUF</span>
 <span class="c-key">LEMONADE_STT_MODEL</span>=<span class="c-val">Whisper-Large-v3-Turbo</span>
 <span class="c-key">LEMONADE_TTS_MODEL</span>=<span class="c-val">kokoro-v1</span></code></pre>
@@ -946,7 +948,7 @@
                             <span class="faq-arrow">▼</span>
                         </div>
                         <div class="faq-answer">
-                            <p>El enrutador <code>ModelRouter</code> usa <strong>Lemonade Server</strong> (<code>127.0.0.1:13305</code>, Vulkan sobre Radeon 780M). Por defecto y velocidad usa el modelo propio <strong>Gemma-4-E4B-it-GGUF</strong> (2.42 GB, ~19.4–21.3 tok/s, <code>5/5</code> tool-calling y <code>enable_thinking=False</code>), y cambia automáticamente a <strong>Gemma-4-E4B-it-GGUF</strong> cuando hay imágenes. Para memoria, voz y audio usa <code>nomic-embed-text-v2-moe-GGUF</code>, <code>Whisper-Large-v3-Turbo</code> y <code>kokoro-v1</code>.</p>
+                            <p>El enrutador <code>ModelRouter</code> usa <strong>Lemonade Server</strong> (<code>127.0.0.1:13305</code>, Vulkan sobre Radeon 780M) con <code>ALLOW_CLOUD_FALLBACK=0</code>. Emplea Tier-1 <strong>Gemma-4-E4B-it-GGUF</strong>, Tier-2 <strong>Gemma-4-12B-it-MTP-F</strong> y el modelo propio <strong>Gravity-Custom-4B-v9-IQ4_XS</strong> (<code>2.378 GB</code>, <code>17.80 tok/s</code>, <code>5/5</code> tool-calling, <code>3/3</code> reglas, <code>4/4</code> corporativo frío y <code>enable_thinking=False</code>), además de <strong>NPU Phoenix</strong> (<code>23</code> modelos / <code>15</code> XDNA1), <code>nomic-embed-text-v2-moe-GGUF</code>, <code>Whisper-Large-v3-Turbo</code> y <code>kokoro-v1</code>.</p>
                         </div>
                     </div>
 
@@ -968,7 +970,7 @@
                             <span class="faq-arrow">▼</span>
                         </div>
                         <div class="faq-answer">
-                            <p>El sistema está optimizado para ejecutarse cómodamente en un PC con <strong>AMD Ryzen 7 8700G + Radeon 780M Vulkan (4 GB VRAM dedicada + 32 GB RAM)</strong> mediante <strong>Lemonade Server</strong> (<code>127.0.0.1:13305</code>). <code>Gemma-4-E4B-it-GGUF</code> ocupa solo <code>2.42 GB</code> en VRAM (~19.4–21.3 tok/s) y los plugins FastMCP (<code>obs_mcp.py</code>, <code>journalist_mcp.py</code>, <code>comfyui_mcp.py</code>) consumen <strong>0 RAM</strong> cuando están apagados.</p>
+                            <p>El sistema está optimizado para <strong>AMD Ryzen 7 8700G + Radeon 780M Vulkan (memoria unificada de 32 GB RAM) + NPU Phoenix XDNA1</strong> mediante <strong>Lemonade Server</strong> (<code>127.0.0.1:13305</code>). <code>Gravity-Custom-4B-v9-IQ4_XS</code> ocupa solo <code>2.378 GB</code> (~<code>17.80 tok/s</code>) y los plugins FastMCP (<code>obs_mcp.py</code>, <code>journalist_mcp.py</code>, <code>comfyui_mcp.py</code>, <code>npu_mcp.py</code>, <code>tenders_mcp.py</code>, <code>browser_mcp.py</code>) consumen <strong>0 RAM</strong> cuando están apagados.</p>
                         </div>
                     </div>
                 </div>

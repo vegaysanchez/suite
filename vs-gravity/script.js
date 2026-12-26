@@ -265,17 +265,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     { text: '  Lemonade Server: http://127.0.0.1:13305 - CONNECTED', type: 'success-msg' },
                     { text: '  FastAPI + SPA: http://127.0.0.1:7860 - ONLINE', type: 'success-msg' },
                     { text: '  Memory Index: SQLite FTS5 + nomic-embed-text-v2-moe-GGUF - READY', type: 'success-msg' },
-                    { text: '  Active Models: [Gemma-4-E4B-it-GGUF (enable_thinking=False), Gemma-4-E4B-it-GGUF (Vision)]', type: 'highlight' },
-                    { text: '  Benchmarks: 5/5 tool-calling | 3/3 rules | 5/5 grounded | 19.4–21.3 tok/s', type: 'success-msg' },
+                    { text: '  Active Models: [Gemma-4-E4B-it-GGUF, Gemma-4-12B-it-MTP-F, Gravity-Custom-4B-v9-IQ4_XS]', type: 'highlight' },
+                    { text: '  Benchmarks: 5/5 tool-calling | 3/3 rules | 4/4 cold_corporate | 17.80 tok/s', type: 'success-msg' },
                     { text: '  TTFT (Lemonade Vulkan): 0.24s', type: 'success-msg' }
                 ]);
             } else if (cleanCmd.startsWith('foundry benchmark')) {
                 writeToTerminal([
                     { text: '[FOUNDRY] Ejecutando .\\.venv\\Scripts\\python.exe foundry\\benchmark_model.py...', type: 'system-msg' },
-                    { text: '  Model: Gemma-4-E4B-it-GGUF (2.42 GB, chat_template_kwargs.enable_thinking=false)', type: 'highlight' },
+                    { text: '  Model: Gravity-Custom-4B-v9-IQ4_XS (2.378 GB, chat_template_kwargs.enable_thinking=false)', type: 'highlight' },
                     { text: '  tool_calling_accuracy: 5/5 PASSED', type: 'success-msg' },
-                    { text: '  rule_accuracy: 3/3 PASSED | grounded_field_check: 5/5 PASSED', type: 'success-msg' },
-                    { text: '  Throughput: 19.37 tok/s | TTFT: 0.245s | avg_latency: 3.23s', type: 'success-msg' },
+                    { text: '  rule_accuracy: 3/3 PASSED | cold_corporate: 4/4 PASSED', type: 'success-msg' },
+                    { text: '  Throughput: 17.80 tok/s | TTFT: 0.277s | avg_latency: 3.04s', type: 'success-msg' },
                     { text: '[OK] Reporte guardado en data/foundry_datasets/benchmarks/', type: 'success-msg' }
                 ]);
             } else if (cleanCmd.startsWith('audit_document')) {
@@ -299,7 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     { text: '[PYTEST] Ejecutando .\\.venv\\Scripts\\pytest.exe -v...', type: 'system-msg' },
                     { text: '  test_agent_hardening.py (5), test_doc_auditor.py (4), test_hitl_and_tools.py (4)', type: 'system-msg' },
                     { text: '  test_mcp_plugins.py (4), test_memory.py (3), test_model_foundry.py (2), otros (5)', type: 'system-msg' },
-                    { text: '[OK] 27 passed cleanly. Zero skipped or relaxed assertions.', type: 'success-msg' }
+                    { text: '[OK] 282 passed, 1 warning (78.49% cov kernel). Zero skipped assertions.', type: 'success-msg' }
                 ]);
             } else if (cleanCmd === 'plugins list') {
                 writeToTerminal([
