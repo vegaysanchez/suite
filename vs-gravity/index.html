@@ -7,12 +7,12 @@
     <!-- SEO Optimization -->
     <title>VS-Gravity | Orquestador Agéntico Corporativo Local-First</title>
     <meta name="description" content="Orquestador agéntico modular local-first sobre Lemonade Server (AMD Ryzen + Radeon 780M Vulkan), FastAPI, FastMCP, LiteLLM, APScheduler y React 19. Incluye Gravity Model Foundry, HITL asíncrono y auditoría determinista PDF.">
-    <meta name="keywords" content="VS-Gravity, Lemonade Server, Radeon 780M Vulkan, Gemma-4-E4B, FastAPI, FastMCP, React 19, HITL, Model Foundry, Python, Local-First AI">
+    <meta name="keywords" content="VS-Gravity, Lemonade Server, Radeon 780M Vulkan, Gravity-Custom-4B-v10-IQ4_XS, Qwen3.5-9B-GGUF, FastAPI, FastMCP, React 19, HITL, Model Foundry, Python, Local-First AI">
     <meta name="author" content="Vega y Sánchez Consultores S.A.C.">
     
     <!-- OpenGraph (para redes sociales) -->
     <meta property="og:title" content="VS-Gravity | Orquestador Agéntico Corporativo Local-First">
-    <meta property="og:description" content="Workspace IDE local-first con modos Plan/Build/Auto, modelo propio Gemma-4-E4B-it-GGUF, visión Gemma-4-E4B, plugins FastMCP (OBS, Journalist, ComfyUI) y puente MCP bidireccional.">
+    <meta property="og:description" content="Workspace IDE local-first con modos Plan/Build/Auto, modelo propio Gravity-Custom-4B-v10-IQ4_XS, razonamiento Qwen3.5-9B-GGUF, visión MiniCPM-V-4.6-GGUF, plugins FastMCP y puente MCP bidireccional.">
     <meta property="og:type" content="website">
     
     <!-- Google Fonts -->
@@ -115,7 +115,7 @@
                     <span class="gradient-text">Orquestación Agéntica Local-First sobre Lemonade &amp; Vulkan.</span>
                 </h1>
                 <p class="hero-subtitle">
-                    Recupera tu soberanía computacional. <strong>VS-Gravity</strong> unifica <strong>Lemonade Server</strong> (AMD Ryzen + Radeon 780M Vulkan), <strong>FastAPI</strong>, <strong>FastMCP</strong>, <strong>LiteLLM</strong>, <strong>APScheduler</strong> y <strong>React 19</strong> en un IDE local con modelo propio <code>Gemma-4-E4B-it-GGUF</code>, visión <code>Gemma-4-E4B-it-GGUF</code>, aprobación HITL asíncrona y <strong>Gravity Model Foundry</strong>.
+                    Recupera tu soberanía computacional. <strong>VS-Gravity</strong> unifica <strong>Lemonade Server</strong> (AMD Ryzen + Radeon 780M Vulkan), <strong>FastAPI</strong>, <strong>FastMCP</strong>, <strong>LiteLLM</strong>, <strong>APScheduler</strong> y <strong>React 19</strong> en un IDE local con modelo propio <code>Gravity-Custom-4B-v10-IQ4_XS</code>, razonamiento <code>Qwen3.5-9B-GGUF</code>, visión <code>MiniCPM-V-4.6-GGUF</code>, aprobación HITL asíncrona y <strong>Gravity Model Foundry</strong>.
                 </p>
                 <div class="hero-ctas">
                     <a href="#terminal-section" class="primary-cta-btn" id="cta-start">
@@ -128,7 +128,7 @@
                 <!-- Quick Architecture Badges -->
                 <div class="arch-badges">
                     <div class="arch-badge"><span class="badge-icon">🍋</span> Lemonade Vulkan (:13305)</div>
-                    <div class="arch-badge"><span class="badge-icon">🧠</span> Gravity-Custom-4B-v1 (IQ4_XS)</div>
+                    <div class="arch-badge"><span class="badge-icon">🧠</span> Gravity-Custom-4B-v10 (IQ4_XS)</div>
                     <div class="arch-badge"><span class="badge-icon">🛡️</span> HITL + Diff Preview &amp; Undo</div>
                     <div class="arch-badge"><span class="badge-icon">🔌</span> FastMCP + Antigravity Bridge</div>
                 </div>
@@ -160,7 +160,7 @@
                         <div class="terminal-body" id="terminal-screen" role="log" aria-live="polite">
                             <div class="terminal-line system-msg">Initializing VS-Gravity Modular Kernel (FastAPI :7860)...</div>
                             <div class="terminal-line system-msg">Lemonade Server (:13305): ACTIVE (Radeon 780M Vulkan 4 GB VRAM / 32 GB RAM)</div>
-                            <div class="terminal-line system-msg">Default Model: Gemma-4-E4B-it-GGUF (enable_thinking=False) | Vision: Gemma-4-E4B-it-GGUF</div>
+                            <div class="terminal-line system-msg">Default/Fast: Gravity-Custom-4B-v10-IQ4_XS | Reasoning: Qwen3.5-9B-GGUF | Vision: MiniCPM-V-4.6-GGUF</div>
                             <div class="terminal-line system-msg">Type <span class="highlight">help</span> to list all available commands.</div>
                             <div class="terminal-line empty"></div>
                             
@@ -237,7 +237,7 @@
                         <div class="card-glow"></div>
                         <div class="feature-icon">🍋</div>
                         <h3>Lemonade Server &amp; Model Router</h3>
-                        <p>Enrutamiento por perfiles (<code>default</code>/<code>fast</code> con <code>Gemma-4-E4B-it-GGUF</code>, Tier-2 <code>Gemma-4-12B-it-MTP-F</code> y modelo propio <code>Gravity-Custom-4B-v10-IQ4_XS</code>), más NPU Phoenix (<code>26</code> modelos / <code>18</code> XDNA1 incl. <code>vs_cognitive_hub_int8</code>) y fallback cloud desactivado por defecto.</p>
+                        <p>Enrutamiento por perfiles (<code>default</code>/<code>fast</code> con <code>Gravity-Custom-4B-v10-IQ4_XS</code>, <code>reasoning</code> con <code>Qwen3.5-9B-GGUF</code>, <code>vision</code> con <code>MiniCPM-V-4.6-GGUF</code> y fallback <code>Gemma-4-E4B-it-GGUF</code>), más NPU Phoenix (<code>26</code> modelos / <code>18</code> XDNA1 incl. <code>vs_cognitive_hub_int8</code>) y fallback cloud desactivado por defecto.</p>
                         <div class="tech-stack-badges">
                             <span>kernel/model_router.py</span>
                             <span>Radeon 780M Vulkan</span>
@@ -391,8 +391,8 @@
                         
                         <div class="agent-toggles">
                             <h4>Modelos locales activos (Lemonade):</h4>
-                            <div class="agent-badge active">🧠 Gravity-Custom-4B-v1 (Default/Tools)</div>
-                            <div class="agent-badge active">👁️ Gemma-4-E4B-it-GGUF (Visión/Reasoning)</div>
+                            <div class="agent-badge active">🧠 Gravity-Custom-4B-v10 (Default/Fast)</div>
+                            <div class="agent-badge active">👁️ Qwen3.5-9B / MiniCPM-V-4.6 (Reasoning/Visión)</div>
                             <div class="agent-badge active">🔎 nomic-embed-v2 (Memoria FTS5+Coseno)</div>
                         </div>
                         
@@ -412,8 +412,8 @@
                     <!-- Debate Stream Screen -->
                     <div class="arena-display-container">
                         <div class="arena-tabs">
-                            <button class="arena-tab active" data-agent="reasoner" id="tab-reasoner">Gemma-4-E4B (Reasoner)</button>
-                            <button class="arena-tab" data-agent="coder" id="tab-coder">Gravity-Custom-4B-v1</button>
+                            <button class="arena-tab active" data-agent="reasoner" id="tab-reasoner">Qwen3.5-9B (Reasoner)</button>
+                            <button class="arena-tab" data-agent="coder" id="tab-coder">Gravity-Custom-4B-v10</button>
                             <button class="arena-tab" data-agent="auditor" id="tab-auditor">DocAuditor (PDF/Reglas)</button>
                             <button class="arena-tab consensus-tab" data-agent="consensus" id="tab-consensus">Consenso Final</button>
                         </div>
@@ -472,7 +472,7 @@
                             <h4>Logs de Lemonade &amp; ModelRouter:</h4>
                             <div class="log-screen" id="watchdog-log-screen">
                                 <div class="log-line">[SYSTEM] Lemonade Server (:13305, llamacpp:vulkan) inicializado en Radeon 780M.</div>
-                                <div class="log-line">[INFO] Gemma-4-E4B-it-GGUF cargado (2.42 GB / 4.0 GB VRAM). enable_thinking=False.</div>
+                                <div class="log-line">[INFO] Gravity-Custom-4B-v10-IQ4_XS cargado (2.42 GB). enable_thinking=False.</div>
                             </div>
                         </div>
                     </div>
@@ -480,7 +480,7 @@
                     <!-- Watchdog Interactive Control -->
                     <div class="watchdog-actions">
                         <h3>Simular enrutamiento de VRAM (4 GB iGPU)</h3>
-                        <p>Comprueba cómo <b>ModelRouter</b> y <b>Gemma-4-E4B-it-GGUF</b> evitan desbordar los 4.0 GB dedicados de la Radeon 780M y mantienen respuestas directas sin agotar tokens en <code>&lt;think&gt;</code>.</p>
+                        <p>Comprueba cómo <b>ModelRouter</b> y <b>Gravity-Custom-4B-v10-IQ4_XS</b> optimizan la memoria unificada de la Radeon 780M y mantienen respuestas directas sin agotar tokens en <code>&lt;think&gt;</code>.</p>
                         
                         <div class="action-buttons-group">
                             <button class="hardware-action-btn warning-btn" id="heavy-model-btn">
@@ -662,10 +662,10 @@
                         </div>
                         <pre class="code-pre"><code><span class="c-comment"># Motor local Lemonade Server (Vulkan iGPU)</span>
 <span class="c-key">LEMONADE_URL</span>=<span class="c-val">http://127.0.0.1:13305</span>
-<span class="c-key">LEMONADE_DEFAULT_MODEL</span>=<span class="c-val">Gemma-4-E4B-it-GGUF</span>
-<span class="c-key">LEMONADE_FAST_MODEL</span>=<span class="c-val">Gemma-4-E4B-it-GGUF</span>
-<span class="c-key">LEMONADE_REASONING_MODEL</span>=<span class="c-val">Gemma-4-12B-it-MTP-F</span>
-<span class="c-key">LEMONADE_CUSTOM_MODEL</span>=<span class="c-val">Gravity-Custom-4B-v10-IQ4_XS</span>
+<span class="c-key">LEMONADE_DEFAULT_MODEL</span>=<span class="c-val">Gravity-Custom-4B-v10-IQ4_XS</span>
+<span class="c-key">LEMONADE_FAST_MODEL</span>=<span class="c-val">Gravity-Custom-4B-v10-IQ4_XS</span>
+<span class="c-key">LEMONADE_REASONING_MODEL</span>=<span class="c-val">Qwen3.5-9B-GGUF</span>
+<span class="c-key">LEMONADE_VISION_MODEL</span>=<span class="c-val">MiniCPM-V-4.6-GGUF</span>
 <span class="c-key">ALLOW_CLOUD_FALLBACK</span>=<span class="c-val">0</span>
 <span class="c-key">LEMONADE_EMBED_MODEL</span>=<span class="c-val">nomic-embed-text-v2-moe-GGUF</span>
 <span class="c-key">LEMONADE_STT_MODEL</span>=<span class="c-val">Whisper-Large-v3-Turbo</span>
@@ -775,7 +775,7 @@
                             <ul>
                                 <li>Auditoría de términos obligatorios y prohibidos en DOCX/PDF</li>
                                 <li>Detección de páginas escaneadas o en imagen (<code>&lt; 50</code> chars)</li>
-                                <li>Inspección visual de tablas y márgenes con <code>Gemma-4-E4B</code></li>
+                                <li>Inspección visual de tablas y márgenes con <code>MiniCPM-V-4.6-GGUF</code></li>
                             </ul>
                         </div>
                     </div>
@@ -787,7 +787,7 @@
                             <span class="uc-icon">⚒️</span>
                             <h3>Gravity Model Foundry &amp; Campo</h3>
                         </div>
-                        <p class="uc-desc">Entrena modelos propios GGUF cuantizados con <code>llama-imatrix</code> (<code>Gemma-4-E4B-it-GGUF</code>, 2.42 GB) calibrados para herramientas y auditoría documental con cero alucinaciones.</p>
+                        <p class="uc-desc">Entrena modelos propios GGUF cuantizados con <code>llama-imatrix</code> (<code>Gravity-Custom-4B-v10-IQ4_XS</code>, 2.42 GB) calibrados para herramientas y auditoría documental con cero alucinaciones.</p>
                         
                         <!-- Flow Diagram -->
                         <div class="flow-diagram">
@@ -914,7 +914,7 @@
                     <div class="live-logs-body" id="live-logs-screen" role="log" aria-live="polite">
                         <div class="log-entry log-system">Initializing VS-Gravity FastAPI Server (:7860)...</div>
                         <div class="log-entry log-system">Lemonade Server (:13305): Radeon 780M Vulkan 4 GB VRAM - ACTIVE</div>
-                        <div class="log-entry log-success">[ROUTER] Default: Gemma-4-E4B-it-GGUF (enable_thinking=False) | Vision: Gemma-4-E4B-it-GGUF</div>
+                        <div class="log-entry log-success">[ROUTER] Default/Fast: Gravity-Custom-4B-v10-IQ4_XS | Reasoning: Qwen3.5-9B-GGUF | Vision: MiniCPM-V-4.6-GGUF</div>
                     </div>
                 </div>
             </div>
@@ -948,7 +948,7 @@
                             <span class="faq-arrow">▼</span>
                         </div>
                         <div class="faq-answer">
-                            <p>El enrutador <code>ModelRouter</code> usa <strong>Lemonade Server</strong> (<code>127.0.0.1:13305</code>, Vulkan sobre Radeon 780M) con <code>ALLOW_CLOUD_FALLBACK=0</code>. Emplea Tier-1 <strong>Gemma-4-E4B-it-GGUF</strong>, Tier-2 <strong>Gemma-4-12B-it-MTP-F</strong> y el modelo propio <strong>Gravity-Custom-4B-v10-IQ4_XS</strong> (<code>5/5</code> tool-calling, <code>3/3</code> reglas, <code>4/4</code> corporativo frío, <code>21/25</code> E2E, <code>10/10</code> sombra y <code>enable_thinking=False</code>), además de <strong>NPU Phoenix</strong> (<code>26</code> modelos / <code>18</code> XDNA1 incl. <code>vs_cognitive_hub_int8</code>), embeddings NPU-first, <code>Whisper-Large-v3-Turbo</code> y <code>kokoro-v1</code>.</p>
+                            <p>El enrutador <code>ModelRouter</code> usa <strong>Lemonade Server</strong> (<code>127.0.0.1:13305</code>, Vulkan sobre Radeon 780M) con <code>ALLOW_CLOUD_FALLBACK=0</code>. Emplea <strong>Gravity-Custom-4B-v10-IQ4_XS</strong> (<code>default</code>/<code>fast</code>, <code>V5 full 49/50</code>, <code>V6 F2 5/8</code> <code>edit=1/6</code>), <strong>Qwen3.5-9B-GGUF</strong> (<code>reasoning</code>, <code>V5 core 12/12</code>, <code>V6 F1 7/8</code>) y <strong>MiniCPM-V-4.6-GGUF</strong> (<code>vision</code>; fallback local <code>Gemma-4-E4B-it-GGUF</code>), además de <strong>NPU Phoenix</strong> (<code>26</code> modelos / <code>18</code> XDNA1 incl. <code>vs_cognitive_hub_int8</code>), embeddings NPU-first, <code>Whisper-Large-v3-Turbo</code> y <code>kokoro-v1</code>.</p>
                         </div>
                     </div>
 
