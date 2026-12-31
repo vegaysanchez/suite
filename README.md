@@ -7,7 +7,7 @@ Sitio estático oficial de escaparate para la suite de ingeniería local-first, 
 | Plataforma | Descripción | URL Pública |
 | :--- | :--- | :--- |
 | **Hub Suite V&S** | Índice general de la suite tecnológica | https://vegaysanchez.github.io/suite/ |
-| **VS-Gravity (`v2.32.0`)** | Orquestador Agéntico Corporativo Local-First, Colmena Soberana v4.0, Autonomía Universal V3 + Fases 1–2 (`Auto-Oracle`, `COMPACT_RULES`), `VS-Gravity Studio` nativo, Hub Cognitivo NPU (`8` cabezas), Fábrica Express & Model Foundry | https://vegaysanchez.github.io/suite/vs-gravity/ |
+| **VS-Gravity (`v2.33.0`)** | Orquestador Agéntico Corporativo Local-First, Colmena Soberana v4.0, Soberanía `.vsv2` sin BitLocker, Proxy Egress L7, Jarvis Live voz/video, Organizador Omni-Canal, `VS-Gravity Studio` nativo, Hub Cognitivo NPU (`8` cabezas) & Model Foundry | https://vegaysanchez.github.io/suite/vs-gravity/ |
 | **VS-NetGuard (`v3.8.1`)** | Defensa Perimetral Empresarial Windows Zero-Kernel, `vs_sec_common` & SOC Local | https://vegaysanchez.github.io/suite/vs-netguard/ |
 | **VS-InfraGuard (`v1.9.2`)** | Resguardo Interno de Sede, Consola SOC Nativa y Brigadas de Campo | https://vegaysanchez.github.io/suite/vs-infraguard/ |
 | **Portal Corporativo** | Portal institucional y servicios B2B de la firma | https://vegaysanchez.github.io/ |
