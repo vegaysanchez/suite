@@ -261,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } else if (cleanCmd === 'gravity status') {
                 writeToTerminal([
                     { text: '[SYSTEM STATUS] Diagnóstico de LocalHost...', type: 'system-msg' },
-                    { text: '  Host CPU/iGPU: AMD Ryzen 7 8700G + Radeon 780M Vulkan (4.0 GB VRAM / 32 GB RAM) - OK', type: 'success-msg' },
+                    { text: '  Host CPU/iGPU: AMD Ryzen 7 8700G + Radeon 780M Vulkan (512 MB UMA + 15.56 GB WDDM / 32 GB DDR5) - OK', type: 'success-msg' },
                     { text: '  Lemonade Server: http://127.0.0.1:13305 - CONNECTED', type: 'success-msg' },
                     { text: '  FastAPI + SPA: http://127.0.0.1:7860 - ONLINE', type: 'success-msg' },
                     { text: '  Memory Index: SQLite FTS5 + nomic-embed-text-v2-moe-GGUF - READY', type: 'success-msg' },
@@ -299,7 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     { text: '[PYTEST] Ejecutando .\\.venv\\Scripts\\pytest.exe -v...', type: 'system-msg' },
                     { text: '  test_agent_hardening.py (5), test_doc_auditor.py (4), test_hitl_and_tools.py (4)', type: 'system-msg' },
                     { text: '  test_mcp_plugins.py (4), test_memory.py (3), test_model_foundry.py (2), otros (5)', type: 'system-msg' },
-                    { text: '[OK] 282 passed, 1 warning (78.49% cov kernel). Zero skipped assertions.', type: 'success-msg' }
+                    { text: '[OK] 675 passed, 0 warnings (78.54% cov kernel). Zero skipped assertions.', type: 'success-msg' }
                 ]);
             } else if (cleanCmd === 'plugins list') {
                 writeToTerminal([
@@ -824,9 +824,9 @@ El análisis es impecable. Un error clásico en sistemas embebidos es usar semá
 
     if (heavyModelBtn) {
         heavyModelBtn.addEventListener('click', () => {
-            // Simular desbordamiento en iGPU 4 GB con modelo 9B-14B
-            vramVal.textContent = '3.95 GB / 4.0 GB';
-            vramBar.style.width = '98%';
+            // Simular desbordamiento en iGPU 15.56 GB WDDM con modelo 9B-14B
+            vramVal.textContent = '14.2 GB / 15.56 GB';
+            vramBar.style.width = '91%';
             vramBar.className = 'progress-bar red';
             
             ramVal.textContent = '26.8 GB / 32 GB';
@@ -837,7 +837,7 @@ El análisis es impecable. Un error clásico en sistemas embebidos es usar semá
             tempBar.style.width = '79%';
             tempBar.className = 'progress-bar red';
 
-            addWatchdogLog('WARNING: Modelo 9B-14B excede 4.0 GB VRAM dedicada (98% -> fallback RAM compartida).');
+            addWatchdogLog('WARNING: Modelo 9B-14B satura presupuesto iGPU WDDM (91% -> latencia elevada en RAM compartida).');
             addWatchdogLog('ROUTER: Sugerido enrutar a Gravity-Custom-4B-v10-IQ4_XS (2.42 GB).');
 
             hardwareAlert.className = 'alert-box alarm';
@@ -848,8 +848,8 @@ El análisis es impecable. Un error clásico en sistemas embebidos es usar semá
         });
 
         optimizeKvBtn.addEventListener('click', () => {
-            vramVal.textContent = '2.42 GB / 4.0 GB';
-            vramBar.style.width = '60%';
+            vramVal.textContent = '2.42 GB / 15.56 GB';
+            vramBar.style.width = '16%';
             vramBar.className = 'progress-bar purple';
 
             ramVal.textContent = '14.5 GB / 32 GB';
@@ -871,8 +871,8 @@ El análisis es impecable. Un error clásico en sistemas embebidos es usar semá
         });
 
         resetHardwareBtn.addEventListener('click', () => {
-            vramVal.textContent = '2.42 GB / 4.0 GB';
-            vramBar.style.width = '60%';
+            vramVal.textContent = '2.42 GB / 15.56 GB';
+            vramBar.style.width = '16%';
             vramBar.className = 'progress-bar purple';
 
             ramVal.textContent = '14.1 GB / 32 GB';

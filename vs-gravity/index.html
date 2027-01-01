@@ -159,7 +159,7 @@
                         
                         <div class="terminal-body" id="terminal-screen" role="log" aria-live="polite">
                             <div class="terminal-line system-msg">Initializing VS-Gravity Modular Kernel (FastAPI :7860)...</div>
-                            <div class="terminal-line system-msg">Lemonade Server (:13305): ACTIVE (Radeon 780M Vulkan 4 GB VRAM / 32 GB RAM)</div>
+                            <div class="terminal-line system-msg">Lemonade Server (:13305): ACTIVE (Radeon 780M Vulkan · 512 MB UMA + 15.56 GB WDDM / 32 GB DDR5)</div>
                             <div class="terminal-line system-msg">Default/Fast: Gravity-Custom-4B-v10-IQ4_XS | Reasoning: Qwen3.5-9B-GGUF | Vision: MiniCPM-V-4.6-GGUF</div>
                             <div class="terminal-line system-msg">Type <span class="highlight">help</span> to list all available commands.</div>
                             <div class="terminal-line empty"></div>
@@ -216,7 +216,7 @@
                 <div class="section-header text-center">
                     <span class="section-tag">Arquitectura Modular Consolidada</span>
                     <h2 class="section-title">Núcleo Mínimo, Potencia Máxima</h2>
-                    <p class="section-desc">Arquitectura <strong>v2.33.0 (Soberanía Local <code>.vsv2</code> sin BitLocker, Proxy Egress L7, Jarvis Live voz/video, Organizador Omni-Canal y <code>VS-Gravity Studio</code> nativo)</strong> enfocada en <code>kernel/</code> (orquestador dual, Auto-Oracle, swarm en worktrees, Auto-Skill Router, sandbox AST/Job Object), <code>desktop/</code> (Rust <code>tao</code>+<code>wry</code> WebView2), <code>foundry/</code>, <code>plugins/</code> (9 FastMCP con 0 RAM apagados), <code>server/app.py</code> (FastAPI, 11 routers) y <code>frontend/</code> (React 19 + Vite + Tailwind v4).</p>
+                    <p class="section-desc">Arquitectura <strong>v2.33.0 (Soberanía Local <code>VSV2.1</code> (TPM 2.0 sin BitLocker), Proxy Egress L7 (<code>:7869</code>), OCR pre-VLM (<code>:7865/ocr</code>), Jarvis Live voz/video, Organizador Omni-Canal y <code>VS-Gravity Studio</code> nativo)</strong> enfocada en <code>kernel/</code> (orquestador dual, Auto-Oracle, swarm en worktrees, Auto-Skill Router, sandbox AST/Job Object), <code>desktop/</code> (Rust <code>tao</code>+<code>wry</code> WebView2), <code>foundry/</code>, <code>plugins/</code> (9 FastMCP con 0 RAM apagados), <code>server/app.py</code> (FastAPI, 11 routers) y <code>frontend/</code> (React 19 + Vite + Tailwind v4).</p>
                 </div>
                 
                 <div class="features-grid">
@@ -440,11 +440,11 @@
                     <div class="hardware-metrics">
                         <div class="metric-box">
                             <div class="metric-header">
-                                <span>VRAM Dedicada (Radeon 780M Vulkan)</span>
-                                <span class="metric-val" id="vram-val">2.42 GB / 4.0 GB</span>
+                                <span>Memoria Gráfica Vulkan (Radeon 780M · 512 MB UMA + 15.56 GB WDDM)</span>
+                                <span class="metric-val" id="vram-val">2.42 GB / 15.56 GB</span>
                             </div>
                             <div class="progress-bar-container">
-                                <div class="progress-bar purple" id="vram-bar" style="width: 60%"></div>
+                                <div class="progress-bar purple" id="vram-bar" style="width: 16%"></div>
                             </div>
                         </div>
                         
@@ -479,12 +479,12 @@
                     
                     <!-- Watchdog Interactive Control -->
                     <div class="watchdog-actions">
-                        <h3>Simular enrutamiento de VRAM (4 GB iGPU)</h3>
+                        <h3>Simular enrutamiento de memoria iGPU (512 MB UMA + 15.56 GB WDDM)</h3>
                         <p>Comprueba cómo <b>ModelRouter</b> y <b>Gravity-Custom-4B-v10-IQ4_XS</b> optimizan la memoria unificada de la Radeon 780M y mantienen respuestas directas sin agotar tokens en <code>&lt;think&gt;</code>.</p>
                         
                         <div class="action-buttons-group">
                             <button class="hardware-action-btn warning-btn" id="heavy-model-btn">
-                                <span>Simular modelo 9B–14B (Excede 4 GB VRAM)</span>
+                                <span>Simular modelo 9B–14B (Presión sobre memoria WDDM)</span>
                             </button>
                             <button class="hardware-action-btn success-btn" id="optimize-kv-btn" disabled>
                                 <span>Enrutar a Gravity-Custom-4B-v10 (IQ4_XS)</span>
@@ -913,7 +913,7 @@
                     </div>
                     <div class="live-logs-body" id="live-logs-screen" role="log" aria-live="polite">
                         <div class="log-entry log-system">Initializing VS-Gravity FastAPI Server (:7860)...</div>
-                        <div class="log-entry log-system">Lemonade Server (:13305): Radeon 780M Vulkan 4 GB VRAM - ACTIVE</div>
+                        <div class="log-entry log-system">Lemonade Server (:13305): Radeon 780M Vulkan (512 MB UMA + 15.56 GB WDDM) - ACTIVE</div>
                         <div class="log-entry log-success">[ROUTER] Default/Fast: Gravity-Custom-4B-v10-IQ4_XS | Reasoning: Qwen3.5-9B-GGUF | Vision: MiniCPM-V-4.6-GGUF</div>
                     </div>
                 </div>
@@ -959,7 +959,7 @@
                             <span class="faq-arrow">▼</span>
                         </div>
                         <div class="faq-answer">
-                            <p>Cuando un agente autónomo de código solicita la ejecución de comandos sensibles (por ejemplo, <code>git push --force</code> o manipulación masiva de archivos), el gestor **HITL (Human-In-The-Loop)** intercepta la petición. Esta solicitud se encola en caliente y requiere aprobación explícita de tu parte en el panel local de React o la consola antes de poder llamarse en el shell del sistema operativo, evitando cualquier fuga o borrado accidental de datos.</p>
+                            <p>Cuando un agente autónomo de código solicita la ejecución de comandos sensibles (por ejemplo, <code>git push --force</code> o manipulación masiva de archivos), el gestor <strong>HITL (Human-In-The-Loop)</strong> intercepta la petición. Esta solicitud se encola en caliente y requiere aprobación explícita de tu parte en el panel local de React o la consola antes de poder llamarse en el shell del sistema operativo, evitando cualquier fuga o borrado accidental de datos.</p>
                         </div>
                     </div>
 
@@ -1048,7 +1048,7 @@
             </div>
         </div>
         <div class="footer-bottom text-center">
-            <p>© 2026 Vega y Sánchez Consultores S.A.C. · VS-Gravity. Arquitectura Corporativa Local-First.</p>
+            <p>© 2027 Vega y Sánchez Consultores S.A.C. · VS-Gravity. Arquitectura Corporativa Local-First.</p>
         </div>
     </footer>
 
