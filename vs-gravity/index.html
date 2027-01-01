@@ -763,7 +763,7 @@
                         <div class="flow-diagram">
                             <span class="flow-node">PDF / DOCX</span>
                             <span class="flow-arrow">→</span>
-                            <span class="flow-node">PyMuPDF / python-docx</span>
+                            <span class="flow-node">pypdf / pypdfium2 / python-docx</span>
                             <span class="flow-arrow">→</span>
                             <span class="flow-node">Reglas &amp; Regex</span>
                             <span class="flow-arrow">→</span>
@@ -882,7 +882,7 @@
                         <div class="display-body" id="showcase-content">
                             <div class="showcase-block">
                                 <div class="terminal-line"><span class="terminal-prompt">gravity:~$</span> gravity_summarize_files(paths=["cliente.pdf"], question="Extrae RUC y dirección.")</div>
-                                <div class="terminal-line system-msg">[DOC-AUDITOR] Extrayendo texto limpio por páginas vía PyMuPDF (sin streams binarios)...</div>
+                                <div class="terminal-line system-msg">[DOC-AUDITOR] Extrayendo texto limpio por páginas vía pypdf / pypdfium2 (sin streams binarios)...</div>
                                 <div class="terminal-line warning-msg">[PAGE 1] &lt; 50 chars -&gt; marcada en image_only_pages: [1] (PÁGINA EN IMAGEN / SIN TEXTO EXTRAÍBLE)</div>
                                 <div class="terminal-line system-msg">[LEMONADE] Enviando digest limpio + regla anti-alucinación [NO CONSTA EN EL DOCUMENTO]...</div>
                                 <div class="terminal-line success-msg">[SUMMARY] RUC y dirección extraídos literalmente de la página 2 (0 alucinaciones).</div>

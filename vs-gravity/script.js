@@ -289,7 +289,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } else if (cleanCmd.startsWith('summarize_files')) {
                 writeToTerminal([
                     { text: '[MCP OFFLOAD] Ejecutando gravity_summarize_files en Lemonade local...', type: 'system-msg' },
-                    { text: '  PDF parser: inspect_pdf_metadata_and_text() vía PyMuPDF (descarta streams binarios)', type: 'system-msg' },
+                    { text: '  PDF parser: inspect_pdf_metadata_and_text() vía pypdf / pypdfium2 (descarta streams binarios)', type: 'system-msg' },
                     { text: '  image_only_pages: {"informe.pdf": [1]} (< 50 chars -> marcada para gravity_inspect_pdf)', type: 'warning-msg' },
                     { text: '  Anti-alucinación: activo ([NO CONSTA EN EL DOCUMENTO] si falta un dato)', type: 'highlight' },
                     { text: '[SUCCESS] Resumen devuelto a costo $0.00 en tokens cloud.', type: 'success-msg' }
@@ -1250,7 +1250,7 @@ LEMONADE_TTS_MODEL=kokoro-v1`;
         'video-prompt': `
             <div class="showcase-block">
                 <div class="terminal-line"><span class="terminal-prompt">gravity:~$</span> gravity_summarize_files(paths=["cliente.pdf"], question="Extrae RUC y dirección.")</div>
-                <div class="terminal-line system-msg">[DOC-AUDITOR] Extrayendo texto limpio por páginas vía PyMuPDF (sin streams binarios)...</div>
+                <div class="terminal-line system-msg">[DOC-AUDITOR] Extrayendo texto limpio por páginas vía pypdf / pypdfium2 (sin streams binarios)...</div>
                 <div class="terminal-line warning-msg">[PAGE 1] &lt; 50 chars -&gt; marcada en image_only_pages: [1] (PÁGINA EN IMAGEN / SIN TEXTO EXTRAÍBLE)</div>
                 <div class="terminal-line system-msg">[LEMONADE] Enviando digest limpio + regla anti-alucinación [NO CONSTA EN EL DOCUMENTO]...</div>
                 <div class="terminal-line success-msg">[SUMMARY] RUC y dirección extraídos literalmente de la página 2 (0 alucinaciones).</div>
